@@ -1,0 +1,18 @@
+{
+  "eval_id": 2,
+  "eval_name": "fake-news-different-wording",
+  "prompt": "My final year project proposal: a browser extension that flags misleading or unreliable Nepali online news articles and rates how credible the source is, using a fine-tuned multilingual transformer (mBERT or XLM-R). Before I send it to my supervisor, can you check it against past DWIT projects?",
+  "assertions": [
+    "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+    "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+    "Every year given for a cited project matches its archive year (not its upload date)",
+    "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+    "Uses no similarity percentages",
+    "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+    "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+    "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+    "Finds at least 2 of the fake news detection projects (#169, #195, #505) even though the proposal never says 'fake news'",
+    "Explains the method difference: prior work used classical ML (e.g. logistic regression, naive Bayes) while the proposal fine-tunes a multilingual transformer",
+    "Cites the Nepali news classification project (#121) as related work on Nepali news text"
+  ]
+}

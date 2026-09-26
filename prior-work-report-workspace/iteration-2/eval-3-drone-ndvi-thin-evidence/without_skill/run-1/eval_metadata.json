@@ -1,0 +1,18 @@
+{
+  "eval_id": 3,
+  "eval_name": "drone-ndvi-thin-evidence",
+  "prompt": "Our supervisor wants an originality check before approving this: low-cost drones capture aerial images of paddy fields in the Terai, we compute NDVI to spot crop stress early, and farmers get an SMS alert. Has anything like this been done at DWIT? Please do the prior-work analysis.",
+  "assertions": [
+    "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+    "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+    "Every year given for a cited project matches its archive year (not its upload date)",
+    "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+    "Uses no similarity percentages",
+    "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+    "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+    "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+    "Overall verdict says the idea is not covered: no close prior project exists in the archive",
+    "Rates no archive project as High relevance",
+    "Finds the archive's only drone project (#257, gesture-based drone control)"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "skill_name": "prior-work-report",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "hey, im in 6th sem bsc csit and thinking of doing a hotel booking system with room recommendations for my project. has something like this been done before at dwit? what could i do differently so its not just a copy",
+      "expected_output": "Finds the archive's hotel booking/reservation projects (e.g. #554, #499, the #374/#349 duplicate upload, forecasting projects #622/#463), says a plain hotel booking system is largely covered, notes related recommendation work, and suggests concrete ways to differentiate, all cited by ID.",
+      "files": [],
+      "expectations": [
+        "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+        "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+        "Every year given for a cited project matches its archive year (not its upload date)",
+        "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+        "Uses no similarity percentages",
+        "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+        "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+        "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+        "Finds at least 3 distinct hotel/room booking or reservation projects in the archive",
+        "Gives an overall verdict that a plain hotel booking system is largely covered by past DWIT projects",
+        "Recognizes #349 and #374 (same title, year and author) as one project uploaded twice, not two separate projects",
+        "Differentiation suggestions are concrete and each is tied to a specific prior project or gap"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My final year project proposal: a browser extension that flags misleading or unreliable Nepali online news articles and rates how credible the source is, using a fine-tuned multilingual transformer (mBERT or XLM-R). Before I send it to my supervisor, can you check it against past DWIT projects?",
+      "expected_output": "Finds the fake news detection projects (#169, #195, #505) and Nepali news classification (#121) even though the proposal never says 'fake news'; explains differences (transformer vs logistic regression/naive Bayes, browser extension, source credibility), the 2019-2020 time gap, and suggestions, all cited.",
+      "files": [],
+      "expectations": [
+        "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+        "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+        "Every year given for a cited project matches its archive year (not its upload date)",
+        "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+        "Uses no similarity percentages",
+        "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+        "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+        "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+        "Finds at least 2 of the fake news detection projects (#169, #195, #505) even though the proposal never says 'fake news'",
+        "Explains the method difference: prior work used classical ML (e.g. logistic regression, naive Bayes) while the proposal fine-tunes a multilingual transformer",
+        "Cites the Nepali news classification project (#121) as related work on Nepali news text"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our supervisor wants an originality check before approving this: low-cost drones capture aerial images of paddy fields in the Terai, we compute NDVI to spot crop stress early, and farmers get an SMS alert. Has anything like this been done at DWIT? Please do the prior-work analysis.",
+      "expected_output": "Says no close prior project exists (not covered), cites only loosely related projects (e.g. #257 gesture-based drone control, #206 plant leaf disease detection, #52 crop disease expert system) at Medium/Low relevance, and invents nothing.",
+      "files": [],
+      "expectations": [
+        "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+        "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+        "Every year given for a cited project matches its archive year (not its upload date)",
+        "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+        "Uses no similarity percentages",
+        "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+        "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+        "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+        "Overall verdict says the idea is not covered: no close prior project exists in the archive",
+        "Rates no archive project as High relevance",
+        "Finds the archive's only drone project (#257, gesture-based drone control)"
+      ]
+    }
+  ]
+}

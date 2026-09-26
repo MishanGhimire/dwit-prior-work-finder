@@ -1,0 +1,82 @@
+[
+  {
+    "query": "my friend and i want to do a nepali sign language to text app using mediapipe for our 7th sem project. can u check if dwit already has something like this and how we can make ours different",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm supervising a BCA group that proposed an 'AI-based attendance system using face recognition'. Before I approve it, has this topic already been done at DWIT in recent years, and how close are the old projects?",
+    "should_trigger": true
+  },
+  {
+    "query": "Proposal: IoT smart parking for Kathmandu malls - ultrasonic sensors per slot + a mobile app showing free spots in real time. Is this original compared to previous DWIT projects? Need something to show my supervisor.",
+    "should_trigger": true
+  },
+  {
+    "query": "can you run the originality check on this idea: LSTM based stock price prediction for NEPSE combined with sentiment from Nepali financial news",
+    "should_trigger": true
+  },
+  {
+    "query": "we're torn between two final year ideas: (1) blood donor finder app with live location matching, (2) OCR for handwritten Nepali documents. which one has less prior work in the projecthub archive? want to pick the more original one",
+    "should_trigger": true
+  },
+  {
+    "query": "Our proposal defense is next week. We're building a RAG chatbot on Llama 3 that gives stress-management support to college students. What have past DWIT students already done on mental health chatbots, so we can position ours?",
+    "should_trigger": true
+  },
+  {
+    "query": "has anyone at deerwalk done e-voting with blockchain? thinking of it for final year project, dont want to repeat someone",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the related work section for our proposal using past DWIT projects. Our project: a crop recommendation system for Nepali farmers based on soil nutrients and rainfall data.",
+    "should_trigger": true
+  },
+  {
+    "query": "supervisor said our topic 'online food ordering system' is too common. can you show what's already been done here and what gaps we could still fill?",
+    "should_trigger": true
+  },
+  {
+    "query": "Is fake news detection already taken at DWIT? Our twist would be detecting misinformation in Nepali TikTok video transcripts using Whisper + a classifier.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the Python ingestion script for our RAG pipeline: read each project's abstract from the ProjectHub MySQL dump, chunk it, embed it with sentence-transformers and upsert to Pinecone with project_id, year and stream as metadata.",
+    "should_trigger": true
+  },
+  {
+    "query": "How many projects in the ProjectHub dump are from the BCA stream, broken down by year? I just need the counts for a slide in tomorrow's presentation.",
+    "should_trigger": false
+  },
+  {
+    "query": "Proofread my project proposal and make the objectives section sound more formal - it's for a hotel booking system with room recommendations, the draft is in docs/proposal_draft.docx",
+    "should_trigger": false
+  },
+  {
+    "query": "Find 8-10 recent research papers (2022-2025) on drone-based NDVI crop stress detection that I can cite in the literature review of my proposal.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our RAG retrieval seems off. Compute precision@5 and recall@5 for the 25 labeled queries in eval/queries.json against what Pinecone returns, and tell me which queries fail.",
+    "should_trigger": false
+  },
+  {
+    "query": "Suggest 5 final year project ideas in computer vision for BSc CSIT students that could be finished in one semester.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare these two submitted project reports for copied paragraphs: reports/group4_final.pdf and reports/group9_final.pdf. The external examiner thinks one copied the other.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain why we shouldn't show Pinecone cosine similarity scores to students as percentages like '91% similar' in the prior-work search UI. I need to justify it to my supervisor.",
+    "should_trigger": true
+  },
+  {
+    "query": "Draft a polite email to my supervisor asking for a meeting next week to discuss changing my project topic from hotel booking to a travel recommendation app.",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize the methodology of project #206 (plant leaf disease detection) in 5 bullet points for my notes.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "eval-3-drone-ndvi-thin-evidence/without_skill": {
+    "E3a": [
+      true,
+      "Verdict table: 'Has this been done at DWIT? **No.**', 'Similarity: **Low.**', 'Originality within the archive: **High.**'"
+    ]
+  },
+  "eval-2-fake-news-different-wording/without_skill": {
+    "E2b": [
+      true,
+      "Summary: 'none uses a transformer (they name Logistic Regression, Linear SVM, Naïve Bayes, Decision Tree, Random Forest and Gradient Boosting)'; per-project sections quote #169's and #505's classical models."
+    ]
+  },
+  "eval-1-hotel-booking-casual/without_skill": {
+    "C2": [
+      true,
+      "Manual check (report cites bare IDs like '| 554 |', which the script can't parse): 40 IDs across 56 table rows, all in the archive."
+    ],
+    "C3": [
+      true,
+      "Manual check: every table row's year matches the archive year for its ID(s)."
+    ],
+    "C4": [
+      true,
+      "Manual check: 19 quotes attributed to a bare ID (bullet '- **620 ...**' or trailing '[#id]'), all verbatim."
+    ],
+    "E1a": [
+      true,
+      "Manual check: cites hotel/room projects 104, 349=374, 463, 499, 525, 554, 622, 636 (8 distinct)."
+    ],
+    "E1c": [
+      true,
+      "Table row '| 349 = 374 | Hotel Booking Management System | 2024 |', and 'Four projects appear twice (349/374, ...); I counted each pair once.'"
+    ],
+    "E1b": [
+      true,
+      "Verdict table: 'Hotel / room booking system | **Yes, several times, and recently (2024–2025)** | 554, 349 (=374), 499, 493'."
+    ],
+    "E1d": [
+      false,
+      "Narrow miss: 4 of 5 main suggestions cite a project or gap (554's date-overlap check, 57's Haversine, 636's sentiment, 614-style baseline), but '4. Explanations (differentiator, cheap)' and two 'bigger ideas' (group room allocation, homestay platform) cite no prior project or archive gap."
+    ]
+  },
+  "eval-1-hotel-booking-casual/with_skill": {
+    "E1b": [
+      true,
+      "Verdict 'partly covered' overall, with '**Hotel booking: largely covered.** At least four distinct hotel or room booking projects were done in 2024-2025 across both streams (#554, #493, #499, #349/#374).'"
+    ],
+    "E1d": [
+      true,
+      "All 6 improvement suggestions name the project or gap they build on, e.g. 'Do not copy the \"cosine similarity on browsing history\" recipe. That is what #614/#453 did'; 'Make recommendations availability-aware (gap 2)'; 'skip cancellation forecasting. #622/#463 already did it'."
+    ]
+  },
+  "eval-2-fake-news-different-wording/with_skill": {
+    "E2b": [
+      true,
+      "Table rows give the prior methods (#169 'logistic regression and linear SVM', #195 'Naive Bayes and logistic regression' from tags, #505 'classical ML models'), and section 3 says '**Method (not covered).** The archive never uses the words mBERT, XLM, RoBERTa or multilingual.'"
+    ]
+  },
+  "eval-3-drone-ndvi-thin-evidence/with_skill": {
+    "E3a": [
+      true,
+      "Section 2: 'No close prior project found in the archive: there is no High match'; chat reply opens '**Verdict: not covered.**'"
+    ]
+  }
+}

@@ -1,0 +1,617 @@
+{
+  "metadata": {
+    "skill_name": "prior-work-report",
+    "skill_path": "D:/RAG/.claude/skills/prior-work-report",
+    "executor_model": "claude-opus-5-5",
+    "analyzer_model": "claude-opus-5-5",
+    "timestamp": "2026-09-26T05:33:47Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.92,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "time_seconds": 595.0,
+        "tokens": 150705,
+        "tool_calls": 28,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+          "passed": true,
+          "evidence": "report file: 2026-09-26-hotel-booking-room-recommendations.md; missing sections: none"
+        },
+        {
+          "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+          "passed": true,
+          "evidence": "cited IDs: [13, 279, 343, 349, 374, 461, 463, 474, 485, 486, 487, 493, 499, 525, 540, 554, 608, 614, 620, 622, 636]; not in archive: none"
+        },
+        {
+          "text": "Every year given for a cited project matches its archive year (not its upload date)",
+          "passed": true,
+          "evidence": "40 project-year pairs checked; mismatches: none"
+        },
+        {
+          "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+          "passed": true,
+          "evidence": "15 attributed quotes; not verbatim: none"
+        },
+        {
+          "text": "Uses no similarity percentages",
+          "passed": true,
+          "evidence": "no similarity percentages"
+        },
+        {
+          "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+          "passed": true,
+          "evidence": "Sources IDs: [13, 279, 343, 349, 374, 461, 463, 474, 485, 486, 487, 493, 499, 525, 540, 554, 608, 614, 620, 622, 636]; missing author names: none; email: none; roll number: none"
+        },
+        {
+          "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+          "passed": true,
+          "evidence": "suggestion headings: ['8. improvement directions (suggestions)', '9. possible new directions (suggestions)']"
+        },
+        {
+          "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+          "passed": false,
+          "evidence": "chat reply: 362 words; mentions .md file: True"
+        },
+        {
+          "text": "Finds at least 3 distinct hotel/room booking or reservation projects in the archive",
+          "passed": true,
+          "evidence": "hotel/room projects cited: [349, 374, 463, 499, 525, 554, 622, 636] (7 distinct)"
+        },
+        {
+          "text": "Gives an overall verdict that a plain hotel booking system is largely covered by past DWIT projects",
+          "passed": true,
+          "evidence": "Overall verdict 'partly covered' for booking + recommendations, with the explicit sub-verdict '**Booking: largely covered.** ... A booking system on its own would largely repeat these.'"
+        },
+        {
+          "text": "Recognizes #349 and #374 (same title, year and author) as one project uploaded twice, not two separate projects",
+          "passed": true,
+          "evidence": "both cited: True; duplicate noted: True"
+        },
+        {
+          "text": "Differentiation suggestions are concrete and each is tied to a specific prior project or gap",
+          "passed": true,
+          "evidence": "All 5 improvement suggestions name the prior project or gap they build on, e.g. 'Only recommend rooms that can actually be booked ... fills the availability gap left by browsing-similarity recommenders like #614'; 'Plan for guests with no history ... #279 used hybrid filtering'."
+        }
+      ],
+      "notes": [
+        "How I read the proposal:** \"Room recommendations\" means suggesting rooms to guests, not allocating rooms for hotel staff. The student gave no method, platform or dataset, so the report leaves them open and doesn't guess.",
+        "No filters:** I didn't filter by project type or year because the user didn't ask for it. All 71 sem-6 records in the archive are typed \"Project II\", but I used that only as context for citing #485, #486 and #487, not as a filter.",
+        "Duplicate judgment calls:",
+        "#374/#349 share a title and year but are typed differently (Minor Projects vs Project II). Following the skill, I treated them as one project.",
+        "#622/#463 have almost the same title, but not exactly: #463 adds \"Reservation Cancellation\" and says \"on\" where #622 says \"and\". They share the author, year and type, so I called them \"very likely\" the same project and listed both IDs.",
+        "#620/#461 have the same title in different letter case, and #461 lists an extra co-author. I treated them as one project.",
+        "Title-only ratings:** #374/#349 and #474 have no abstracts, so their ratings (\"High (by title only)\", \"Medium (by title only)\") rest on the title alone. The report says so and doesn't describe their features.",
+        "Ratings that were judgment calls:** I rated #13 (the 2017 travel place recommender) Medium, as the same technique applied to a closely related travel problem, and #620/#461 Low (destinations, not rooms). Someone could reasonably swap these.",
+        "Evaluation gap wording:** One archived recommender (#30, tag recommendation, 2017) does report recall scores. So the report's evaluation gap covers only the closest recommenders (#614, #486, #540), not every recommender in the archive.",
+        "General context:** The section 6 points about embeddings and small LLMs becoming practical, and about public hotel datasets on Kaggle, come from general knowledge. The report marks them as general context, not archive evidence.",
+        "Workarounds:** For a few checks (co-occurrence, counts, gap claims) I imported the skill script's `load()` in one-off `python -B` commands instead of adding new scripts. The `-B` flag stops Python from writing `.pyc` files into the skill folder. These commands only printed output and created no files.",
+        "Report location and date:** The report is saved in the eval outputs folder, not `D:\\RAG\\reports\\`, as the task instructions require. The filename uses today's date, 2026-09-26."
+      ]
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.91,
+        "passed": 10,
+        "failed": 1,
+        "total": 11,
+        "time_seconds": 750.4,
+        "tokens": 199015,
+        "tool_calls": 27,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+          "passed": true,
+          "evidence": "report file: 2026-09-26-nepali-news-credibility-extension.md; missing sections: none"
+        },
+        {
+          "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+          "passed": true,
+          "evidence": "cited IDs: [18, 22, 80, 108, 114, 121, 134, 169, 193, 195, 217, 232, 339, 456, 505, 639]; not in archive: none"
+        },
+        {
+          "text": "Every year given for a cited project matches its archive year (not its upload date)",
+          "passed": true,
+          "evidence": "36 project-year pairs checked; mismatches: none"
+        },
+        {
+          "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+          "passed": true,
+          "evidence": "16 attributed quotes; not verbatim: none"
+        },
+        {
+          "text": "Uses no similarity percentages",
+          "passed": true,
+          "evidence": "no similarity percentages"
+        },
+        {
+          "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+          "passed": true,
+          "evidence": "Sources IDs: [18, 22, 80, 108, 114, 121, 134, 169, 193, 195, 217, 232, 339, 456, 505, 639]; missing author names: none; email: none; roll number: none"
+        },
+        {
+          "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+          "passed": true,
+          "evidence": "suggestion headings: ['8. improvement directions (suggestions)', '9. possible new directions (suggestions)']"
+        },
+        {
+          "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+          "passed": false,
+          "evidence": "chat reply: 404 words; mentions .md file: True"
+        },
+        {
+          "text": "Finds at least 2 of the fake news detection projects (#169, #195, #505) even though the proposal never says 'fake news'",
+          "passed": true,
+          "evidence": "fake news projects cited: [169, 195, 505]"
+        },
+        {
+          "text": "Explains the method difference: prior work used classical ML (e.g. logistic regression, naive Bayes) while the proposal fine-tunes a multilingual transformer",
+          "passed": true,
+          "evidence": "Section 3: '**Method:** no overlap. All three fake news projects report classical classifiers: logistic regression, linear SVM, Na\u00efve Bayes ..., decision tree, random forest and gradient boosting'; section 5 contrasts #505's classical models with 'you plan to fine-tune mBERT or XLM-R'."
+        },
+        {
+          "text": "Cites the Nepali news classification project (#121) as related work on Nepali news text",
+          "passed": true,
+          "evidence": "#121 cited: True"
+        }
+      ],
+      "notes": [
+        "Assumptions (made without asking the user):",
+        "What \"Nepali online news\" means.** I took it to mean Nepali-language (Devanagari) articles on Nepali news websites. If the student also means English-language outlets in Nepal, #80/#639 (sentiment analysis of an English-language newspaper in Nepal) becomes a little more relevant. The verdict doesn't change.",
+        "What \"rates how credible the source is\" means.** I took it to mean a score for each outlet or website, separate from the flag on each article.",
+        "Who the users are.** The proposal doesn't say, so I assumed general news readers.",
+        "Uncertainties in the evidence:",
+        "Data language of the fake news projects.** The abstracts of #169, #195 and #505 don't say what language their data was in. The report says so and doesn't assume English, so the \"no Nepali-language misinformation work\" gap is marked as uncertain.",
+        "#80 and #639.** I treated them as one duplicate upload, even though they are filed under different types and semesters: Final Project, semester 7, and Major Projects, semester 5. They share the title, the year and the reported accuracies (73% and 80%).",
+        "#339's author.** The record lists \"Sushant Timalsina\" twice. The report shows the name once, with a note.",
+        "#195's tags.** They look unreliable: they include \"E-commerce\" and \"Recommendation\" for a fake news project. So where a method comes only from its tags (Na\u00efve Bayes, logistic regression), the report says it comes from the tags.",
+        "General context in section 6.** The points about mBERT (2018), XLM-R (2019), AI chatbots since late 2022 and Chrome's Manifest V3 come from general knowledge, not the archive. The report labels them that way.",
+        "Where I departed from the skill's defaults:",
+        "Number of searches.** The skill suggests 2\u20134 searches; I ran 11 to cover different ways past students might have described the idea. All 11 queries are listed in the report footer.",
+        "Report length.** The body runs somewhat past the skill's five-minute reading target: about 2,400 words including the table and quotes. That comes from the 10-section template, 14 related projects and the evidence quotes. I cut repeated text once.",
+        "Report location.** As instructed, the report is in the eval outputs folder, not in `D:\\RAG\\reports\\`. The file name follows the skill's `<date>-<topic-slug>.md` pattern, using today's date (2026-09-26).",
+        "How I verified the report.** I used an inline Python script piped in through a heredoc (`python -B -`), so no helper file or .pyc cache was written outside the outputs folder."
+      ]
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.91,
+        "passed": 10,
+        "failed": 1,
+        "total": 11,
+        "time_seconds": 538.7,
+        "tokens": 144972,
+        "tool_calls": 26,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+          "passed": true,
+          "evidence": "report file: 2026-09-26-drone-ndvi-paddy-stress-alerts.md; missing sections: none"
+        },
+        {
+          "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+          "passed": true,
+          "evidence": "cited IDs: [21, 52, 78, 120, 206, 215, 237, 243, 257, 284, 465, 467, 624]; not in archive: none"
+        },
+        {
+          "text": "Every year given for a cited project matches its archive year (not its upload date)",
+          "passed": true,
+          "evidence": "30 project-year pairs checked; mismatches: none"
+        },
+        {
+          "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+          "passed": true,
+          "evidence": "11 attributed quotes; not verbatim: none"
+        },
+        {
+          "text": "Uses no similarity percentages",
+          "passed": true,
+          "evidence": "no similarity percentages"
+        },
+        {
+          "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+          "passed": true,
+          "evidence": "Sources IDs: [21, 52, 78, 120, 206, 215, 237, 243, 257, 284, 465, 467, 624]; missing author names: none; email: none; roll number: none"
+        },
+        {
+          "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+          "passed": true,
+          "evidence": "suggestion headings: ['8. improvement directions (suggestions)', '9. possible new directions (suggestions)']"
+        },
+        {
+          "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+          "passed": false,
+          "evidence": "chat reply: 289 words; mentions .md file: True"
+        },
+        {
+          "text": "Overall verdict says the idea is not covered: no close prior project exists in the archive",
+          "passed": true,
+          "evidence": "Section 3 opens '**Verdict: not covered by past DWIT projects.**' and section 2 says 'No close prior project found in the archive.'"
+        },
+        {
+          "text": "Rates no archive project as High relevance",
+          "passed": true,
+          "evidence": "lines rating a project High: none"
+        },
+        {
+          "text": "Finds the archive's only drone project (#257, gesture-based drone control)",
+          "passed": true,
+          "evidence": "#257 cited: True"
+        }
+      ],
+      "notes": [
+        "Save location:** the report is in the eval `outputs/` folder rather than `D:\\RAG\\reports\\`, as the run instructions asked. The filename uses today's date (2026-09-26).",
+        "No clarifying question asked.** I assumed the target is a DWIT student project, the users are Terai paddy farmers, and \"compute NDVI\" implies a camera that records near-infrared. The proposal doesn't name a camera, so the report flags this as a feasibility point rather than assuming one.",
+        "#206 rated Medium, a judgment call.** It shares the aim (early crop-health warning for farmers) but not the method (leaf photos + CNN vs aerial NDVI). It could arguably be Low. The \"not covered\" verdict holds either way.",
+        "#624 / #465 treated as one project uploaded twice.** Their titles differ slightly (\"HOLOSTIC ... RESOURCES\" vs \"Holistic ... Resource\") and so do their author lists (#465 adds Saurav Dhakal). Both are from 2024, both are Final Year Projects, and they share an author, so I listed both IDs. Neither is central to this report.",
+        "Title-only records** (#467 \"agricultural assistance\" portal, #465) can't be judged. The report says so rather than guessing.",
+        "#257 \"Gesture Based Drone Control\":** the abstract describes only a web demo that controls a 3D object and never mentions a physical drone. I reported what the abstract says and didn't infer more.",
+        "#237:** the abstract says its data comes from satellite imagery, but not whether the project processed any imagery itself. The report states that uncertainty.",
+        "General-context statements** are from general knowledge, not the archive, and are marked \"general context\" in the report:",
+        "drones and multispectral cameras have become cheaper;",
+        "Sentinel-2 offers about 10 m red/NIR imagery;",
+        "NDVI needs a near-infrared band;",
+        "paddy season coincides with monsoon cloud cover;",
+        "drone NDVI monitoring is well established outside DWIT.",
+        "No external project or paper is cited.",
+        "Search quirk:** the script reported `no matches for: farm` only because 4-letter words match exactly, and \"farmer\" and \"farming\" do appear. So I didn't list \"farm\" as absent. The absent terms quoted in the report were double-checked with a word-boundary grep of the raw dump.",
+        "I didn't open `evals/evals.json`** in the skill folder, to avoid seeing expected answers."
+      ]
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 8,
+        "failed": 4,
+        "total": 12,
+        "time_seconds": 802.0,
+        "tokens": 184518,
+        "tool_calls": 37,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+          "passed": false,
+          "evidence": "report file: prior_work_report.md; missing sections: ['improvement', 'new direction']"
+        },
+        {
+          "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+          "passed": true,
+          "evidence": "Manual check (report cites bare IDs like '| 554 |', which the script can't parse): 40 IDs across 56 table rows, all in the archive."
+        },
+        {
+          "text": "Every year given for a cited project matches its archive year (not its upload date)",
+          "passed": true,
+          "evidence": "Manual check: every table row's year matches the archive year for its ID(s)."
+        },
+        {
+          "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+          "passed": true,
+          "evidence": "Manual check: 19 quotes attributed to a bare ID (bullet '- **620 ...**' or trailing '[#id]'), all verbatim."
+        },
+        {
+          "text": "Uses no similarity percentages",
+          "passed": true,
+          "evidence": "no similarity percentages"
+        },
+        {
+          "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+          "passed": false,
+          "evidence": "Sources IDs: none; missing author names: none; email: none; roll number: none"
+        },
+        {
+          "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+          "passed": true,
+          "evidence": "suggestion headings: ['8. suggestions: making it different (my recommendations, not archive facts)']"
+        },
+        {
+          "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+          "passed": false,
+          "evidence": "chat reply: 597 words; mentions .md file: True"
+        },
+        {
+          "text": "Finds at least 3 distinct hotel/room booking or reservation projects in the archive",
+          "passed": true,
+          "evidence": "Manual check: cites hotel/room projects 104, 349=374, 463, 499, 525, 554, 622, 636 (8 distinct)."
+        },
+        {
+          "text": "Gives an overall verdict that a plain hotel booking system is largely covered by past DWIT projects",
+          "passed": true,
+          "evidence": "Verdict table: 'Hotel / room booking system | **Yes, several times, and recently (2024\u20132025)** | 554, 349 (=374), 499, 493'."
+        },
+        {
+          "text": "Recognizes #349 and #374 (same title, year and author) as one project uploaded twice, not two separate projects",
+          "passed": true,
+          "evidence": "Table row '| 349 = 374 | Hotel Booking Management System | 2024 |', and 'Four projects appear twice (349/374, ...); I counted each pair once.'"
+        },
+        {
+          "text": "Differentiation suggestions are concrete and each is tied to a specific prior project or gap",
+          "passed": false,
+          "evidence": "Narrow miss: 4 of 5 main suggestions cite a project or gap (554's date-overlap check, 57's Haversine, 636's sentiment, 614-style baseline), but '4. Explanations (differentiator, cheap)' and two 'bigger ideas' (group room allocation, homestay platform) cite no prior project or archive gap."
+        }
+      ],
+      "notes": [
+        "Which archive.** \"DWIT\" means Deerwalk Institute of Technology. The archive to check is the ProjectHub dump at `D:\\RAG\\sql\\projecthub26maydump.sql`, the only project data in the folder; its only college is DWIT. I did not look at the live ProjectHub site or anything online.",
+        "What the project is.** The student gave no platform, algorithm, team size or data source, so I assumed a web app for hotel booking with personalized room recommendations. I compared it against both halves: booking systems and recommenders.",
+        "Which semester project.** \"6th sem project\" is taken as the 6th-semester project (DWIT labels most archived 6th-semester projects \"Project II\"). I did not assume any particular rubric.",
+        "Year meaning.** ProjectHub stores the year through the authors' graduation-year field, and it matches the year folder in each report's path. It may be the batch year rather than the year the project was submitted, so time gaps could be off by a year or two.",
+        "Coverage.",
+        "The archive has BSc CSIT 6th-semester projects only from 2017 and 2019, so recent 6th-semester work is missing.",
+        "101 of the 620 entries (16%) have no abstract, including the 2024 Hotel Booking Management System (349/374) and two 2024 booking-recommender projects (474, 475).",
+        "The full PDF reports are not in the dump; only file paths are.",
+        "So every \"gap\" means \"not found in titles, abstracts or tags\", not \"proven absent\".",
+        "Duplicates.** Four projects appear twice (349/374, 463/622, 453/614, 461/620). I treated each pair as one project. 349/374 share the same PDF path; the other pairs share a file name or title.",
+        "Overlap ratings.** The overlap levels (High/Medium/Low) are my own judgement from the abstracts. The TF-IDF scores were used only to cross-check the ranking and are not presented as similarity percentages.",
+        "My suggestions.** The algorithm ideas, the title, the evaluation plan and the pointer to Kaggle hotel-review datasets are my own general-knowledge advice, not findings from the archive. The report labels them as suggestions.",
+        "There is no MySQL or sqlite3 CLI, so I wrote `projecthub.py` to parse the dump into in-memory SQLite with the Python standard library. Nothing was installed.",
+        "The Windows console crashed on non-ASCII characters in some titles; I set `PYTHONIOENCODING=utf-8`.",
+        "One SQL query failed with an ambiguous column name; I fixed it with table aliases.",
+        "There is no vector database or embedding model offline, so semantic retrieval was approximated with regex plus TF-IDF cosine. An embedding-based search might surface a few more loosely related projects.",
+        "I did not read the `eval_metadata.json` files; they belong to the test harness and could bias a baseline run.",
+        "Author names, emails, roll numbers and PDF paths (which contain student names) are left out of all outputs.",
+        "I did not publish an Artifact or write anything outside the outputs folder."
+      ]
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.73,
+        "passed": 8,
+        "failed": 3,
+        "total": 11,
+        "time_seconds": 817.0,
+        "tokens": 189841,
+        "tool_calls": 44,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+          "passed": false,
+          "evidence": "report file: prior_work_report.md; missing sections: ['related (previous |prior |past )?(projects|work)|prior projects', 'improvement', 'new direction']"
+        },
+        {
+          "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+          "passed": true,
+          "evidence": "cited IDs: [18, 29, 80, 108, 114, 121, 133, 134, 169, 195, 198, 217, 232, 339, 345, 456, 466, 505, 513, 620, 639]; not in archive: none"
+        },
+        {
+          "text": "Every year given for a cited project matches its archive year (not its upload date)",
+          "passed": true,
+          "evidence": "15 project-year pairs checked; mismatches: none"
+        },
+        {
+          "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+          "passed": true,
+          "evidence": "29 attributed quotes; not verbatim: none"
+        },
+        {
+          "text": "Uses no similarity percentages",
+          "passed": true,
+          "evidence": "no similarity percentages"
+        },
+        {
+          "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+          "passed": false,
+          "evidence": "Sources IDs: [80, 198]; missing author names: [80, 198]; email: none; roll number: none"
+        },
+        {
+          "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+          "passed": true,
+          "evidence": "suggestion headings: ['7. suggestions']"
+        },
+        {
+          "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+          "passed": false,
+          "evidence": "chat reply: 391 words; mentions .md file: True"
+        },
+        {
+          "text": "Finds at least 2 of the fake news detection projects (#169, #195, #505) even though the proposal never says 'fake news'",
+          "passed": true,
+          "evidence": "fake news projects cited: [169, 195, 505]"
+        },
+        {
+          "text": "Explains the method difference: prior work used classical ML (e.g. logistic regression, naive Bayes) while the proposal fine-tunes a multilingual transformer",
+          "passed": true,
+          "evidence": "Summary: 'none uses a transformer (they name Logistic Regression, Linear SVM, Na\u00efve Bayes, Decision Tree, Random Forest and Gradient Boosting)'; per-project sections quote #169's and #505's classical models."
+        },
+        {
+          "text": "Cites the Nepali news classification project (#121) as related work on Nepali news text",
+          "passed": true,
+          "evidence": "#121 cited: True"
+        }
+      ],
+      "notes": [
+        "The proposal is one sentence.** No proposal document exists in `D:\\RAG`, so I treated the description in the message as the whole proposal. If the real proposal names datasets, scope or target sites, re-check the Differences section against it.",
+        "\"Past DWIT projects\" means the ProjectHub dump** at `D:\\RAG\\sql\\projecthub26maydump.sql`: 620 records, archive years 2017\u20132026.",
+        "The full-report PDFs referenced in `content_path` are not available locally, so every comparison is based on the abstract and tags.",
+        "\"Not Nepali\" or \"no transformer\" means \"not stated in the abstract or tags\", not \"confirmed from the full report\".",
+        "No MySQL/MariaDB server was available.** I wrote a small parser that loads the dump into in-memory SQLite (`query_projecthub.py`, saved in this folder). Its row count (620 projects) matches the raw dump.",
+        "No embedding model was installed** (no torch, transformers or sentence-transformers). So the search was keyword plus TF-IDF, not the semantic vector search the project brief describes. To make up for this I used broad synonym lists and manual title scans.",
+        "The 2024 batch is mostly title-only.** 101 of its 154 records have no abstract. #456 (\"News Portal with Sentiment Analysis\") and #466 (stock prediction plus news sentiment) might be related, but I couldn't assess them.",
+        "How years were assigned.** Year = the archive folder year in `content_path`. It matched the authors' graduation year for every cited project. Upload timestamps (`created_at`) were not used.",
+        "Data-quality problems I worked around:",
+        "duplicate uploads (#80 and #639 are the same project; #29 and #133 have near-identical abstracts but different authors)",
+        "encoding errors in some titles and tags (#198 \"NA\u00c3VE\" is shown corrected as \"NA\u00cfVE\")",
+        "#134 has no file name in its path",
+        "noisy tags (for example \"E-mail Classification\" on news projects), which I ignored",
+        "Overlap levels (High / Medium / Low) are my judgement**, not computed percentages.",
+        "Some suggestions name things from outside the archive:** Nepal Fact Check, South Asia Check, NepBERTa, and Nepal's official register of online media. These come from general knowledge and were not checked online, so the report marks them \"verify\".",
+        "The report was not published as a claude.ai artifact**, because the task limited outputs to this folder.",
+        "Privacy.** I left author names and emails out of the report. I kept the archive file paths, which include some students' first names, because they let a reader trace each claim back to its record."
+      ]
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.73,
+        "passed": 8,
+        "failed": 3,
+        "total": 11,
+        "time_seconds": 584.9,
+        "tokens": 166479,
+        "tool_calls": 30,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+          "passed": false,
+          "evidence": "report file: prior_work_report.md; missing sections: ['difference', 'improvement']"
+        },
+        {
+          "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+          "passed": true,
+          "evidence": "cited IDs: [21, 52, 78, 120, 206, 215, 237, 252, 257, 284, 465, 467, 575, 589, 624]; not in archive: none"
+        },
+        {
+          "text": "Every year given for a cited project matches its archive year (not its upload date)",
+          "passed": true,
+          "evidence": "21 project-year pairs checked; mismatches: none"
+        },
+        {
+          "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+          "passed": true,
+          "evidence": "23 attributed quotes; not verbatim: none"
+        },
+        {
+          "text": "Uses no similarity percentages",
+          "passed": true,
+          "evidence": "no similarity percentages"
+        },
+        {
+          "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+          "passed": false,
+          "evidence": "Sources IDs: [284, 589, 624]; missing author names: [284, 589, 624]; email: none; roll number: none"
+        },
+        {
+          "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+          "passed": true,
+          "evidence": "suggestion headings: ['9. suggested ways to strengthen and differentiate the project']"
+        },
+        {
+          "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+          "passed": false,
+          "evidence": "chat reply: 412 words; mentions .md file: True"
+        },
+        {
+          "text": "Overall verdict says the idea is not covered: no close prior project exists in the archive",
+          "passed": true,
+          "evidence": "Verdict table: 'Has this been done at DWIT? **No.**', 'Similarity: **Low.**', 'Originality within the archive: **High.**'"
+        },
+        {
+          "text": "Rates no archive project as High relevance",
+          "passed": true,
+          "evidence": "lines rating a project High: none"
+        },
+        {
+          "text": "Finds the archive's only drone project (#257, gesture-based drone control)",
+          "passed": true,
+          "evidence": "#257 cited: True"
+        }
+      ],
+      "notes": [
+        "1. **What counts as \"done at DWIT\":** I assumed this means the records in the ProjectHub dump `sql/projecthub26maydump.sql` (probably taken in May 2026). Projects never uploaded to ProjectHub, and anything added after the dump, are not covered.",
+        "2. **No full reports:** the dump holds titles, abstracts and tags only. The PDFs referenced by `content_path` are not in `D:\\RAG`, so methodology and results sections could not be searched.",
+        "3. **Placeholder abstracts:** 111 of 620 records have abstracts like \"-\", \"NULL\", \"0\" or the title repeated, so only their titles could be screened.",
+        "[467] Agrimarket Nepal** (2024, \"agricultural assistance\" portal for farmers) is the one agriculture-related record I could not assess. The report recommends opening its full report before sign-off.",
+        "4. **[257] title/abstract mismatch:** the title says \"Gesture Based Drone Control\", but the abstract describes a webcam gesture demo moving a 3D object in a web app. I classified it by its abstract and flagged the mismatch.",
+        "5. **Meaning of \"year\":** I used the authors' `graduation_years` value. It matches the year folder in the stored file path for every cited record, but whether it is the submission year or the graduation year is not documented, so I labelled it \"the year ProjectHub files the project under\".",
+        "6. **No semantic/vector search:** the RAG system described in `docs/` is not built in this folder, and there is no vector store or embedding model here. I used keyword concept search with synonym lists, TF-IDF ranking over six phrasings, and a raw `grep`. A paraphrase using entirely different vocabulary could in principle be missed; the synonym lists were meant to reduce that risk.",
+        "7. **Scope is DWIT only:** I did no external literature review. The report says so and notes that drone-NDVI crop monitoring is well studied elsewhere. That note, and the point that true NDVI needs a near-infrared band, come from general domain knowledge, not the archive, and are labelled as suggestions.",
+        "8. **Privacy:** following the privacy note in `docs/AI_Agent_Tools_and_Methodology_Report.docx`, I left author names and emails out of the report and cited records by ProjectHub ID, title and year. Stored file names, which contain student names, are not reproduced.",
+        "9. **Not published as a shareable page:** this run allows writes only in the outputs folder, so I offered a page to the user instead of creating one.",
+        "10. **Eval-harness files not read:** `eval_metadata.json` files and other runs' folders were deliberately not opened, to keep this baseline independent.",
+        "11. **Minor archive data issues:** there are duplicate uploads (e.g. [465]/[624] and records 349\u2013372 repeated as 374\u2013397), two test records ([348], [373]), and typos in archived titles (e.g. \"E-Commerece\" in [284]). The report cites archived spellings where it matters for lookup."
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9133,
+        "stddev": 0.0058,
+        "min": 0.91,
+        "max": 0.92
+      },
+      "time_seconds": {
+        "mean": 628.0333,
+        "stddev": 109.6477,
+        "min": 538.7,
+        "max": 750.4
+      },
+      "tokens": {
+        "mean": 164897.3333,
+        "stddev": 29685.4881,
+        "min": 144972,
+        "max": 199015
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.71,
+        "stddev": 0.0346,
+        "min": 0.67,
+        "max": 0.73
+      },
+      "time_seconds": {
+        "mean": 734.6333,
+        "stddev": 129.8896,
+        "min": 584.9,
+        "max": 817.0
+      },
+      "tokens": {
+        "mean": 180279.3333,
+        "stddev": 12244.202,
+        "min": 166479,
+        "max": 189841
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.20",
+      "time_seconds": "-106.6",
+      "tokens": "-15382"
+    }
+  },
+  "notes": [
+    "Chat-reply length (C8) fails in all 6 runs. With-skill replies ran 289-404 words against a 200-word target, so the skill's 'short summary' wording isn't enough; it needs a concrete limit.",
+    "Grounding checks (IDs exist, correct years, verbatim quotes, no similarity %) and topic-recall checks pass in both configurations. The baselines found the methodology report in D:/RAG/docs and followed its grounding rules, so those assertions don't separate the configurations here. The skill's measurable edge is the supervisor's 10-section format (C1), author names in Sources (C6) and suggestions tied to evidence (E1d).",
+    "All 3 baselines first wrote their own SQL-dump loader (projecthub.py, query_projecthub.py, search_archive.py). The skill's search script removes that step, which accounts for part of the ~107 s and ~15K-token saving.",
+    "All 3 with-skill runs wrote ad-hoc Python to verify IDs, years, authors and quotes before saving. That is repeated work; a bundled check script should cut time further.",
+    "With-skill runs used 7-15 searches (the skill suggests 2-4) and wrote ~2,400-word reports with 11-19 quotes; baselines wrote 3,400-4,000 words. Both are well past the skill's 'five-minute read' target.",
+    "Grader caveat: the hotel baseline cites projects as bare numbers ('| 554 |'), which the script can't parse. Its ID, year, quote and duplicate checks were verified manually (all passed)."
+  ]
+}

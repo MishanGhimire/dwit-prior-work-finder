@@ -1,0 +1,4 @@
+**Partly covered.** Fake-news detection has been done three times at DWIT. The closest are #195 (2020, a web app that gives a truth probability score) and #505 (2025, a news portal with built-in fake-news detection), both using classical ML.
+None of the three mentions Nepali-language news, transformers, rating sources or a browser extension, so those parts of your proposal are new in this archive.
+Most useful next step: use those projects' classifiers as baselines on a labeled Nepali dataset (#121 shows how a Nepali news corpus was crawled), and define the source-credibility rating clearly, since no past project covers it.
+Full report: D:\RAG\prior-work-report-workspace\iteration-2\eval-2-fake-news-different-wording\with_skill\run-1\outputs\2026-09-26-nepali-fake-news-credibility-extension.md

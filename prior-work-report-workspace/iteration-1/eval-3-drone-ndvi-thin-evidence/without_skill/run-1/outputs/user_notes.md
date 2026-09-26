@@ -1,0 +1,14 @@
+# User notes: assumptions, uncertainties, workarounds
+
+1. **What counts as "done at DWIT":** I assumed this means the records in the ProjectHub dump `sql/projecthub26maydump.sql` (probably taken in May 2026). Projects never uploaded to ProjectHub, and anything added after the dump, are not covered.
+2. **No full reports:** the dump holds titles, abstracts and tags only. The PDFs referenced by `content_path` are not in `D:\RAG`, so methodology and results sections could not be searched.
+3. **Placeholder abstracts:** 111 of 620 records have abstracts like "-", "NULL", "0" or the title repeated, so only their titles could be screened.
+   - **[467] Agrimarket Nepal** (2024, "agricultural assistance" portal for farmers) is the one agriculture-related record I could not assess. The report recommends opening its full report before sign-off.
+4. **[257] title/abstract mismatch:** the title says "Gesture Based Drone Control", but the abstract describes a webcam gesture demo moving a 3D object in a web app. I classified it by its abstract and flagged the mismatch.
+5. **Meaning of "year":** I used the authors' `graduation_years` value. It matches the year folder in the stored file path for every cited record, but whether it is the submission year or the graduation year is not documented, so I labelled it "the year ProjectHub files the project under".
+6. **No semantic/vector search:** the RAG system described in `docs/` is not built in this folder, and there is no vector store or embedding model here. I used keyword concept search with synonym lists, TF-IDF ranking over six phrasings, and a raw `grep`. A paraphrase using entirely different vocabulary could in principle be missed; the synonym lists were meant to reduce that risk.
+7. **Scope is DWIT only:** I did no external literature review. The report says so and notes that drone-NDVI crop monitoring is well studied elsewhere. That note, and the point that true NDVI needs a near-infrared band, come from general domain knowledge, not the archive, and are labelled as suggestions.
+8. **Privacy:** following the privacy note in `docs/AI_Agent_Tools_and_Methodology_Report.docx`, I left author names and emails out of the report and cited records by ProjectHub ID, title and year. Stored file names, which contain student names, are not reproduced.
+9. **Not published as a shareable page:** this run allows writes only in the outputs folder, so I offered a page to the user instead of creating one.
+10. **Eval-harness files not read:** `eval_metadata.json` files and other runs' folders were deliberately not opened, to keep this baseline independent.
+11. **Minor archive data issues:** there are duplicate uploads (e.g. [465]/[624] and records 349–372 repeated as 374–397), two test records ([348], [373]), and typos in archived titles (e.g. "E-Commerece" in [284]). The report cites archived spellings where it matters for lookup.

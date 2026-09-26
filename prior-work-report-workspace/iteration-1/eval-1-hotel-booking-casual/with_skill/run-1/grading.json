@@ -1,0 +1,92 @@
+{
+  "expectations": [
+    {
+      "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+      "passed": true,
+      "evidence": "report file: 2026-09-26-hotel-booking-room-recommendations.md; missing sections: none"
+    },
+    {
+      "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+      "passed": true,
+      "evidence": "cited IDs: [13, 279, 343, 349, 374, 461, 463, 474, 485, 486, 487, 493, 499, 525, 540, 554, 608, 614, 620, 622, 636]; not in archive: none"
+    },
+    {
+      "text": "Every year given for a cited project matches its archive year (not its upload date)",
+      "passed": true,
+      "evidence": "40 project-year pairs checked; mismatches: none"
+    },
+    {
+      "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+      "passed": true,
+      "evidence": "15 attributed quotes; not verbatim: none"
+    },
+    {
+      "text": "Uses no similarity percentages",
+      "passed": true,
+      "evidence": "no similarity percentages"
+    },
+    {
+      "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+      "passed": true,
+      "evidence": "Sources IDs: [13, 279, 343, 349, 374, 461, 463, 474, 485, 486, 487, 493, 499, 525, 540, 554, 608, 614, 620, 622, 636]; missing author names: none; email: none; roll number: none"
+    },
+    {
+      "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+      "passed": true,
+      "evidence": "suggestion headings: ['8. improvement directions (suggestions)', '9. possible new directions (suggestions)']"
+    },
+    {
+      "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+      "passed": false,
+      "evidence": "chat reply: 362 words; mentions .md file: True"
+    },
+    {
+      "text": "Finds at least 3 distinct hotel/room booking or reservation projects in the archive",
+      "passed": true,
+      "evidence": "hotel/room projects cited: [349, 374, 463, 499, 525, 554, 622, 636] (7 distinct)"
+    },
+    {
+      "text": "Gives an overall verdict that a plain hotel booking system is largely covered by past DWIT projects",
+      "passed": true,
+      "evidence": "Overall verdict 'partly covered' for booking + recommendations, with the explicit sub-verdict '**Booking: largely covered.** ... A booking system on its own would largely repeat these.'"
+    },
+    {
+      "text": "Recognizes #349 and #374 (same title, year and author) as one project uploaded twice, not two separate projects",
+      "passed": true,
+      "evidence": "both cited: True; duplicate noted: True"
+    },
+    {
+      "text": "Differentiation suggestions are concrete and each is tied to a specific prior project or gap",
+      "passed": true,
+      "evidence": "All 5 improvement suggestions name the prior project or gap they build on, e.g. 'Only recommend rooms that can actually be booked ... fills the availability gap left by browsing-similarity recommenders like #614'; 'Plan for guests with no history ... #279 used hybrid filtering'."
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 1,
+    "total": 12,
+    "pass_rate": 0.92
+  },
+  "execution_metrics": {
+    "output_chars": 28093,
+    "total_tool_calls": 28
+  },
+  "user_notes_summary": {
+    "uncertainties": [
+      "How I read the proposal:** \"Room recommendations\" means suggesting rooms to guests, not allocating rooms for hotel staff. The student gave no method, platform or dataset, so the report leaves them open and doesn't guess.",
+      "No filters:** I didn't filter by project type or year because the user didn't ask for it. All 71 sem-6 records in the archive are typed \"Project II\", but I used that only as context for citing #485, #486 and #487, not as a filter.",
+      "Duplicate judgment calls:",
+      "#374/#349 share a title and year but are typed differently (Minor Projects vs Project II). Following the skill, I treated them as one project.",
+      "#622/#463 have almost the same title, but not exactly: #463 adds \"Reservation Cancellation\" and says \"on\" where #622 says \"and\". They share the author, year and type, so I called them \"very likely\" the same project and listed both IDs.",
+      "#620/#461 have the same title in different letter case, and #461 lists an extra co-author. I treated them as one project.",
+      "Title-only ratings:** #374/#349 and #474 have no abstracts, so their ratings (\"High (by title only)\", \"Medium (by title only)\") rest on the title alone. The report says so and doesn't describe their features.",
+      "Ratings that were judgment calls:** I rated #13 (the 2017 travel place recommender) Medium, as the same technique applied to a closely related travel problem, and #620/#461 Low (destinations, not rooms). Someone could reasonably swap these.",
+      "Evaluation gap wording:** One archived recommender (#30, tag recommendation, 2017) does report recall scores. So the report's evaluation gap covers only the closest recommenders (#614, #486, #540), not every recommender in the archive.",
+      "General context:** The section 6 points about embeddings and small LLMs becoming practical, and about public hotel datasets on Kaggle, come from general knowledge. The report marks them as general context, not archive evidence.",
+      "Workarounds:** For a few checks (co-occurrence, counts, gap claims) I imported the skill script's `load()` in one-off `python -B` commands instead of adding new scripts. The `-B` flag stops Python from writing `.pyc` files into the skill folder. These commands only printed output and created no files.",
+      "Report location and date:** The report is saved in the eval outputs folder, not `D:\\RAG\\reports\\`, as the task instructions require. The filename uses today's date, 2026-09-26."
+    ],
+    "needs_review": [],
+    "workarounds": []
+  }
+}

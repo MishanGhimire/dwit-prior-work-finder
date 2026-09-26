@@ -1,0 +1,99 @@
+{
+  "expectations": [
+    {
+      "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+      "passed": false,
+      "evidence": "report file: prior_work_report.md; missing sections: ['improvement', 'new direction']"
+    },
+    {
+      "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+      "passed": true,
+      "evidence": "Manual check (report cites bare IDs like '| 554 |', which the script can't parse): 40 IDs across 56 table rows, all in the archive."
+    },
+    {
+      "text": "Every year given for a cited project matches its archive year (not its upload date)",
+      "passed": true,
+      "evidence": "Manual check: every table row's year matches the archive year for its ID(s)."
+    },
+    {
+      "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+      "passed": true,
+      "evidence": "Manual check: 19 quotes attributed to a bare ID (bullet '- **620 ...**' or trailing '[#id]'), all verbatim."
+    },
+    {
+      "text": "Uses no similarity percentages",
+      "passed": true,
+      "evidence": "no similarity percentages"
+    },
+    {
+      "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+      "passed": false,
+      "evidence": "Sources IDs: none; missing author names: none; email: none; roll number: none"
+    },
+    {
+      "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+      "passed": true,
+      "evidence": "suggestion headings: ['8. suggestions: making it different (my recommendations, not archive facts)']"
+    },
+    {
+      "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+      "passed": false,
+      "evidence": "chat reply: 597 words; mentions .md file: True"
+    },
+    {
+      "text": "Finds at least 3 distinct hotel/room booking or reservation projects in the archive",
+      "passed": true,
+      "evidence": "Manual check: cites hotel/room projects 104, 349=374, 463, 499, 525, 554, 622, 636 (8 distinct)."
+    },
+    {
+      "text": "Gives an overall verdict that a plain hotel booking system is largely covered by past DWIT projects",
+      "passed": true,
+      "evidence": "Verdict table: 'Hotel / room booking system | **Yes, several times, and recently (2024\u20132025)** | 554, 349 (=374), 499, 493'."
+    },
+    {
+      "text": "Recognizes #349 and #374 (same title, year and author) as one project uploaded twice, not two separate projects",
+      "passed": true,
+      "evidence": "Table row '| 349 = 374 | Hotel Booking Management System | 2024 |', and 'Four projects appear twice (349/374, ...); I counted each pair once.'"
+    },
+    {
+      "text": "Differentiation suggestions are concrete and each is tied to a specific prior project or gap",
+      "passed": false,
+      "evidence": "Narrow miss: 4 of 5 main suggestions cite a project or gap (554's date-overlap check, 57's Haversine, 636's sentiment, 614-style baseline), but '4. Explanations (differentiator, cheap)' and two 'bigger ideas' (group room allocation, homestay platform) cite no prior project or archive gap."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 4,
+    "total": 12,
+    "pass_rate": 0.67
+  },
+  "execution_metrics": {
+    "output_chars": 37590,
+    "total_tool_calls": 37
+  },
+  "user_notes_summary": {
+    "uncertainties": [
+      "Which archive.** \"DWIT\" means Deerwalk Institute of Technology. The archive to check is the ProjectHub dump at `D:\\RAG\\sql\\projecthub26maydump.sql`, the only project data in the folder; its only college is DWIT. I did not look at the live ProjectHub site or anything online.",
+      "What the project is.** The student gave no platform, algorithm, team size or data source, so I assumed a web app for hotel booking with personalized room recommendations. I compared it against both halves: booking systems and recommenders.",
+      "Which semester project.** \"6th sem project\" is taken as the 6th-semester project (DWIT labels most archived 6th-semester projects \"Project II\"). I did not assume any particular rubric.",
+      "Year meaning.** ProjectHub stores the year through the authors' graduation-year field, and it matches the year folder in each report's path. It may be the batch year rather than the year the project was submitted, so time gaps could be off by a year or two.",
+      "Coverage.",
+      "The archive has BSc CSIT 6th-semester projects only from 2017 and 2019, so recent 6th-semester work is missing.",
+      "101 of the 620 entries (16%) have no abstract, including the 2024 Hotel Booking Management System (349/374) and two 2024 booking-recommender projects (474, 475).",
+      "The full PDF reports are not in the dump; only file paths are.",
+      "So every \"gap\" means \"not found in titles, abstracts or tags\", not \"proven absent\".",
+      "Duplicates.** Four projects appear twice (349/374, 463/622, 453/614, 461/620). I treated each pair as one project. 349/374 share the same PDF path; the other pairs share a file name or title.",
+      "Overlap ratings.** The overlap levels (High/Medium/Low) are my own judgement from the abstracts. The TF-IDF scores were used only to cross-check the ranking and are not presented as similarity percentages.",
+      "My suggestions.** The algorithm ideas, the title, the evaluation plan and the pointer to Kaggle hotel-review datasets are my own general-knowledge advice, not findings from the archive. The report labels them as suggestions.",
+      "There is no MySQL or sqlite3 CLI, so I wrote `projecthub.py` to parse the dump into in-memory SQLite with the Python standard library. Nothing was installed.",
+      "The Windows console crashed on non-ASCII characters in some titles; I set `PYTHONIOENCODING=utf-8`.",
+      "One SQL query failed with an ambiguous column name; I fixed it with table aliases.",
+      "There is no vector database or embedding model offline, so semantic retrieval was approximated with regex plus TF-IDF cosine. An embedding-based search might surface a few more loosely related projects.",
+      "I did not read the `eval_metadata.json` files; they belong to the test harness and could bias a baseline run.",
+      "Author names, emails, roll numbers and PDF paths (which contain student names) are left out of all outputs.",
+      "I did not publish an Artifact or write anything outside the outputs folder."
+    ],
+    "needs_review": [],
+    "workarounds": []
+  }
+}

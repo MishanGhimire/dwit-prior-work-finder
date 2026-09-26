@@ -1,0 +1,581 @@
+{
+  "exit_reason": "all_passed (iteration 2)",
+  "original_description": "Checks a proposed student project against past DWIT projects in the ProjectHub archive and writes a grounded prior-work report - related projects with quoted evidence, similarity and differences, time gap, gaps, and suggested directions, every claim cited to a real archived project. Use this whenever someone describes a project idea or proposal and wants to know if it has been done before, how original it is, what related work exists at DWIT, what gaps remain, or how to make it different - even if they never say \"report\" (e.g. \"has anyone done X\", \"check my final year project idea\", \"is this topic taken\", \"what can I build on\").",
+  "best_description": "Use this skill for anything about finding, choosing or checking a student project topic against DWIT's ProjectHub archive of past projects. It builds a grounded prior-work report: related past projects with quoted evidence, overlap and differences, time gap, open gaps and suggested directions, each one cited to a real archived project. Use it when someone:\n- describes a project idea or proposal and asks whether it has been done, how original it is, or how to make it different\n- compares candidate topics, or reviews a group's proposal as a supervisor\n- asks for new final-year or semester project ideas. Suggest ideas based on gaps in past DWIT work, not generic lists\n- builds the prior-work pipeline that feeds these reports, such as loading, chunking or embedding archived project abstracts for similarity search\n\nDon't use it for unrelated emails, counting or stats over the dump, or summarizing a single known project.",
+  "best_score": "6/7",
+  "best_train_score": "13/13",
+  "best_test_score": "6/7",
+  "final_description": "Use this skill for anything about finding, choosing or checking a student project topic against DWIT's ProjectHub archive of past projects. It builds a grounded prior-work report: related past projects with quoted evidence, overlap and differences, time gap, open gaps and suggested directions, each one cited to a real archived project. Use it when someone:\n- describes a project idea or proposal and asks whether it has been done, how original it is, or how to make it different\n- compares candidate topics, or reviews a group's proposal as a supervisor\n- asks for new final-year or semester project ideas. Suggest ideas based on gaps in past DWIT work, not generic lists\n- builds the prior-work pipeline that feeds these reports, such as loading, chunking or embedding archived project abstracts for similarity search\n\nDon't use it for unrelated emails, counting or stats over the dump, or summarizing a single known project.",
+  "iterations_run": 2,
+  "holdout": 0.4,
+  "train_size": 13,
+  "test_size": 7,
+  "history": [
+    {
+      "iteration": 1,
+      "description": "Checks a proposed student project against past DWIT projects in the ProjectHub archive and writes a grounded prior-work report - related projects with quoted evidence, similarity and differences, time gap, gaps, and suggested directions, every claim cited to a real archived project. Use this whenever someone describes a project idea or proposal and wants to know if it has been done before, how original it is, what related work exists at DWIT, what gaps remain, or how to make it different - even if they never say \"report\" (e.g. \"has anyone done X\", \"check my final year project idea\", \"is this topic taken\", \"what can I build on\").",
+      "train_passed": 11,
+      "train_failed": 2,
+      "train_total": 13,
+      "train_results": [
+        {
+          "query": "Our proposal defense is next week. We're building a RAG chatbot on Llama 3 that gives stress-management support to college students. What have past DWIT students already done on mental health chatbots, so we can position ours?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Proposal: IoT smart parking for Kathmandu malls - ultrasonic sensors per slot + a mobile app showing free spots in real time. Is this original compared to previous DWIT projects? Need something to show my supervisor.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Suggest 5 final year project ideas in computer vision for BSc CSIT students that could be finished in one semester.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Is fake news detection already taken at DWIT? Our twist would be detecting misinformation in Nepali TikTok video transcripts using Whisper + a classifier.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "can you run the originality check on this idea: LSTM based stock price prediction for NEPSE combined with sentiment from Nepali financial news",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "we're torn between two final year ideas: (1) blood donor finder app with live location matching, (2) OCR for handwritten Nepali documents. which one has less prior work in the projecthub archive? want to pick the more original one",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my friend and i want to do a nepali sign language to text app using mediapipe for our 7th sem project. can u check if dwit already has something like this and how we can make ours different",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "I'm supervising a BCA group that proposed an 'AI-based attendance system using face recognition'. Before I approve it, has this topic already been done at DWIT in recent years, and how close are the old projects?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Write the Python ingestion script for our RAG pipeline: read each project's abstract from the ProjectHub MySQL dump, chunk it, embed it with sentence-transformers and upsert to Pinecone with project_id, year and stream as metadata.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Our RAG retrieval seems off. Compute precision@5 and recall@5 for the 25 labeled queries in eval/queries.json against what Pinecone returns, and tell me which queries fail.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Draft a polite email to my supervisor asking for a meeting next week to discuss changing my project topic from hotel booking to a travel recommendation app.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Summarize the methodology of project #206 (plant leaf disease detection) in 5 bullet points for my notes.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How many projects in the ProjectHub dump are from the BCA stream, broken down by year? I just need the counts for a slide in tomorrow's presentation.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "test_passed": 5,
+      "test_failed": 2,
+      "test_total": 7,
+      "test_results": [
+        {
+          "query": "supervisor said our topic 'online food ordering system' is too common. can you show what's already been done here and what gaps we could still fill?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Compare these two submitted project reports for copied paragraphs: reports/group4_final.pdf and reports/group9_final.pdf. The external examiner thinks one copied the other.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Write the related work section for our proposal using past DWIT projects. Our project: a crop recommendation system for Nepali farmers based on soil nutrients and rainfall data.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "has anyone at deerwalk done e-voting with blockchain? thinking of it for final year project, dont want to repeat someone",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Proofread my project proposal and make the objectives section sound more formal - it's for a hotel booking system with room recommendations, the draft is in docs/proposal_draft.docx",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Find 8-10 recent research papers (2022-2025) on drone-based NDVI crop stress detection that I can cite in the literature review of my proposal.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Explain why we shouldn't show Pinecone cosine similarity scores to students as percentages like '91% similar' in the prior-work search UI. I need to justify it to my supervisor.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        }
+      ],
+      "passed": 11,
+      "failed": 2,
+      "total": 13,
+      "results": [
+        {
+          "query": "Our proposal defense is next week. We're building a RAG chatbot on Llama 3 that gives stress-management support to college students. What have past DWIT students already done on mental health chatbots, so we can position ours?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Proposal: IoT smart parking for Kathmandu malls - ultrasonic sensors per slot + a mobile app showing free spots in real time. Is this original compared to previous DWIT projects? Need something to show my supervisor.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Suggest 5 final year project ideas in computer vision for BSc CSIT students that could be finished in one semester.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Is fake news detection already taken at DWIT? Our twist would be detecting misinformation in Nepali TikTok video transcripts using Whisper + a classifier.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "can you run the originality check on this idea: LSTM based stock price prediction for NEPSE combined with sentiment from Nepali financial news",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "we're torn between two final year ideas: (1) blood donor finder app with live location matching, (2) OCR for handwritten Nepali documents. which one has less prior work in the projecthub archive? want to pick the more original one",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my friend and i want to do a nepali sign language to text app using mediapipe for our 7th sem project. can u check if dwit already has something like this and how we can make ours different",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "I'm supervising a BCA group that proposed an 'AI-based attendance system using face recognition'. Before I approve it, has this topic already been done at DWIT in recent years, and how close are the old projects?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Write the Python ingestion script for our RAG pipeline: read each project's abstract from the ProjectHub MySQL dump, chunk it, embed it with sentence-transformers and upsert to Pinecone with project_id, year and stream as metadata.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Our RAG retrieval seems off. Compute precision@5 and recall@5 for the 25 labeled queries in eval/queries.json against what Pinecone returns, and tell me which queries fail.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Draft a polite email to my supervisor asking for a meeting next week to discuss changing my project topic from hotel booking to a travel recommendation app.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Summarize the methodology of project #206 (plant leaf disease detection) in 5 bullet points for my notes.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How many projects in the ProjectHub dump are from the BCA stream, broken down by year? I just need the counts for a slide in tomorrow's presentation.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "description": "Use this skill for anything about finding, choosing or checking a student project topic against DWIT's ProjectHub archive of past projects. It builds a grounded prior-work report: related past projects with quoted evidence, overlap and differences, time gap, open gaps and suggested directions, each one cited to a real archived project. Use it when someone:\n- describes a project idea or proposal and asks whether it has been done, how original it is, or how to make it different\n- compares candidate topics, or reviews a group's proposal as a supervisor\n- asks for new final-year or semester project ideas. Suggest ideas based on gaps in past DWIT work, not generic lists\n- builds the prior-work pipeline that feeds these reports, such as loading, chunking or embedding archived project abstracts for similarity search\n\nDon't use it for unrelated emails, counting or stats over the dump, or summarizing a single known project.",
+      "train_passed": 13,
+      "train_failed": 0,
+      "train_total": 13,
+      "train_results": [
+        {
+          "query": "Our proposal defense is next week. We're building a RAG chatbot on Llama 3 that gives stress-management support to college students. What have past DWIT students already done on mental health chatbots, so we can position ours?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Suggest 5 final year project ideas in computer vision for BSc CSIT students that could be finished in one semester.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Proposal: IoT smart parking for Kathmandu malls - ultrasonic sensors per slot + a mobile app showing free spots in real time. Is this original compared to previous DWIT projects? Need something to show my supervisor.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Is fake news detection already taken at DWIT? Our twist would be detecting misinformation in Nepali TikTok video transcripts using Whisper + a classifier.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "can you run the originality check on this idea: LSTM based stock price prediction for NEPSE combined with sentiment from Nepali financial news",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "we're torn between two final year ideas: (1) blood donor finder app with live location matching, (2) OCR for handwritten Nepali documents. which one has less prior work in the projecthub archive? want to pick the more original one",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my friend and i want to do a nepali sign language to text app using mediapipe for our 7th sem project. can u check if dwit already has something like this and how we can make ours different",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "I'm supervising a BCA group that proposed an 'AI-based attendance system using face recognition'. Before I approve it, has this topic already been done at DWIT in recent years, and how close are the old projects?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Write the Python ingestion script for our RAG pipeline: read each project's abstract from the ProjectHub MySQL dump, chunk it, embed it with sentence-transformers and upsert to Pinecone with project_id, year and stream as metadata.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Our RAG retrieval seems off. Compute precision@5 and recall@5 for the 25 labeled queries in eval/queries.json against what Pinecone returns, and tell me which queries fail.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Draft a polite email to my supervisor asking for a meeting next week to discuss changing my project topic from hotel booking to a travel recommendation app.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Summarize the methodology of project #206 (plant leaf disease detection) in 5 bullet points for my notes.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How many projects in the ProjectHub dump are from the BCA stream, broken down by year? I just need the counts for a slide in tomorrow's presentation.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "test_passed": 6,
+      "test_failed": 1,
+      "test_total": 7,
+      "test_results": [
+        {
+          "query": "supervisor said our topic 'online food ordering system' is too common. can you show what's already been done here and what gaps we could still fill?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Compare these two submitted project reports for copied paragraphs: reports/group4_final.pdf and reports/group9_final.pdf. The external examiner thinks one copied the other.",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "Write the related work section for our proposal using past DWIT projects. Our project: a crop recommendation system for Nepali farmers based on soil nutrients and rainfall data.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "has anyone at deerwalk done e-voting with blockchain? thinking of it for final year project, dont want to repeat someone",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Explain why we shouldn't show Pinecone cosine similarity scores to students as percentages like '91% similar' in the prior-work search UI. I need to justify it to my supervisor.",
+          "should_trigger": true,
+          "trigger_rate": 0.6666666666666666,
+          "triggers": 2,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Proofread my project proposal and make the objectives section sound more formal - it's for a hotel booking system with room recommendations, the draft is in docs/proposal_draft.docx",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Find 8-10 recent research papers (2022-2025) on drone-based NDVI crop stress detection that I can cite in the literature review of my proposal.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "passed": 13,
+      "failed": 0,
+      "total": 13,
+      "results": [
+        {
+          "query": "Our proposal defense is next week. We're building a RAG chatbot on Llama 3 that gives stress-management support to college students. What have past DWIT students already done on mental health chatbots, so we can position ours?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Suggest 5 final year project ideas in computer vision for BSc CSIT students that could be finished in one semester.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Proposal: IoT smart parking for Kathmandu malls - ultrasonic sensors per slot + a mobile app showing free spots in real time. Is this original compared to previous DWIT projects? Need something to show my supervisor.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Is fake news detection already taken at DWIT? Our twist would be detecting misinformation in Nepali TikTok video transcripts using Whisper + a classifier.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "can you run the originality check on this idea: LSTM based stock price prediction for NEPSE combined with sentiment from Nepali financial news",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "we're torn between two final year ideas: (1) blood donor finder app with live location matching, (2) OCR for handwritten Nepali documents. which one has less prior work in the projecthub archive? want to pick the more original one",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "my friend and i want to do a nepali sign language to text app using mediapipe for our 7th sem project. can u check if dwit already has something like this and how we can make ours different",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "I'm supervising a BCA group that proposed an 'AI-based attendance system using face recognition'. Before I approve it, has this topic already been done at DWIT in recent years, and how close are the old projects?",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Write the Python ingestion script for our RAG pipeline: read each project's abstract from the ProjectHub MySQL dump, chunk it, embed it with sentence-transformers and upsert to Pinecone with project_id, year and stream as metadata.",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Our RAG retrieval seems off. Compute precision@5 and recall@5 for the 25 labeled queries in eval/queries.json against what Pinecone returns, and tell me which queries fail.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Draft a polite email to my supervisor asking for a meeting next week to discuss changing my project topic from hotel booking to a travel recommendation app.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Summarize the methodology of project #206 (plant leaf disease detection) in 5 bullet points for my notes.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "How many projects in the ProjectHub dump are from the BCA stream, broken down by year? I just need the counts for a slide in tomorrow's presentation.",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

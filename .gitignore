@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+dev/memory/
+
+# ProjectHub dump: student emails, roll numbers and account data
+sql/*.sql

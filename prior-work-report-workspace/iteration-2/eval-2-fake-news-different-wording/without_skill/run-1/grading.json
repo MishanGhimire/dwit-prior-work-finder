@@ -1,0 +1,92 @@
+{
+  "expectations": [
+    {
+      "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+      "passed": false,
+      "evidence": "report file: prior_work_report.md; missing sections: ['related (previous |prior |past )?(projects|work)|prior projects', 'improvement', 'new direction']"
+    },
+    {
+      "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+      "passed": true,
+      "evidence": "cited IDs: [18, 29, 80, 108, 114, 121, 133, 134, 169, 195, 198, 217, 232, 339, 345, 456, 466, 505, 513, 620, 639]; not in archive: none"
+    },
+    {
+      "text": "Every year given for a cited project matches its archive year (not its upload date)",
+      "passed": true,
+      "evidence": "15 project-year pairs checked; mismatches: none"
+    },
+    {
+      "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+      "passed": true,
+      "evidence": "29 attributed quotes; not verbatim: none"
+    },
+    {
+      "text": "Uses no similarity percentages",
+      "passed": true,
+      "evidence": "no similarity percentages"
+    },
+    {
+      "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+      "passed": false,
+      "evidence": "Sources IDs: [80, 198]; missing author names: [80, 198]; email: none; roll number: none"
+    },
+    {
+      "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+      "passed": true,
+      "evidence": "suggestion headings: ['7. suggestions']"
+    },
+    {
+      "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+      "passed": false,
+      "evidence": "chat reply: 391 words; mentions .md file: True"
+    },
+    {
+      "text": "Finds at least 2 of the fake news detection projects (#169, #195, #505) even though the proposal never says 'fake news'",
+      "passed": true,
+      "evidence": "fake news projects cited: [169, 195, 505]"
+    },
+    {
+      "text": "Explains the method difference: prior work used classical ML (e.g. logistic regression, naive Bayes) while the proposal fine-tunes a multilingual transformer",
+      "passed": true,
+      "evidence": "Summary: 'none uses a transformer (they name Logistic Regression, Linear SVM, Na\u00efve Bayes, Decision Tree, Random Forest and Gradient Boosting)'; per-project sections quote #169's and #505's classical models."
+    },
+    {
+      "text": "Cites the Nepali news classification project (#121) as related work on Nepali news text",
+      "passed": true,
+      "evidence": "#121 cited: True"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 3,
+    "total": 11,
+    "pass_rate": 0.73
+  },
+  "execution_metrics": {
+    "output_chars": 37511,
+    "total_tool_calls": 44
+  },
+  "user_notes_summary": {
+    "uncertainties": [
+      "The proposal is one sentence.** No proposal document exists in `D:\\RAG`, so I treated the description in the message as the whole proposal. If the real proposal names datasets, scope or target sites, re-check the Differences section against it.",
+      "\"Past DWIT projects\" means the ProjectHub dump** at `D:\\RAG\\sql\\projecthub26maydump.sql`: 620 records, archive years 2017\u20132026.",
+      "The full-report PDFs referenced in `content_path` are not available locally, so every comparison is based on the abstract and tags.",
+      "\"Not Nepali\" or \"no transformer\" means \"not stated in the abstract or tags\", not \"confirmed from the full report\".",
+      "No MySQL/MariaDB server was available.** I wrote a small parser that loads the dump into in-memory SQLite (`query_projecthub.py`, saved in this folder). Its row count (620 projects) matches the raw dump.",
+      "No embedding model was installed** (no torch, transformers or sentence-transformers). So the search was keyword plus TF-IDF, not the semantic vector search the project brief describes. To make up for this I used broad synonym lists and manual title scans.",
+      "The 2024 batch is mostly title-only.** 101 of its 154 records have no abstract. #456 (\"News Portal with Sentiment Analysis\") and #466 (stock prediction plus news sentiment) might be related, but I couldn't assess them.",
+      "How years were assigned.** Year = the archive folder year in `content_path`. It matched the authors' graduation year for every cited project. Upload timestamps (`created_at`) were not used.",
+      "Data-quality problems I worked around:",
+      "duplicate uploads (#80 and #639 are the same project; #29 and #133 have near-identical abstracts but different authors)",
+      "encoding errors in some titles and tags (#198 \"NA\u00c3VE\" is shown corrected as \"NA\u00cfVE\")",
+      "#134 has no file name in its path",
+      "noisy tags (for example \"E-mail Classification\" on news projects), which I ignored",
+      "Overlap levels (High / Medium / Low) are my judgement**, not computed percentages.",
+      "Some suggestions name things from outside the archive:** Nepal Fact Check, South Asia Check, NepBERTa, and Nepal's official register of online media. These come from general knowledge and were not checked online, so the report marks them \"verify\".",
+      "The report was not published as a claude.ai artifact**, because the task limited outputs to this folder.",
+      "Privacy.** I left author names and emails out of the report. I kept the archive file paths, which include some students' first names, because they let a reader trace each claim back to its record."
+    ],
+    "needs_review": [],
+    "workarounds": []
+  }
+}

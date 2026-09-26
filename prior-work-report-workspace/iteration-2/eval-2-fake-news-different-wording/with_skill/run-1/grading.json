@@ -1,0 +1,84 @@
+{
+  "expectations": [
+    {
+      "text": "Report is saved as a Markdown file containing all 10 sections of the supervisor's format",
+      "passed": true,
+      "evidence": "report file: 2026-09-26-nepali-fake-news-credibility-extension.md; missing sections: none"
+    },
+    {
+      "text": "Cites at least 2 related projects by archive ID, and every cited ID exists in the archive",
+      "passed": true,
+      "evidence": "cited IDs: [18, 22, 80, 108, 114, 121, 134, 169, 195, 201, 217, 232, 339, 345, 505, 639]; not in archive: none"
+    },
+    {
+      "text": "Every year given for a cited project matches its archive year (not its upload date)",
+      "passed": true,
+      "evidence": "43 project-year pairs checked; mismatches: none"
+    },
+    {
+      "text": "Includes quoted evidence, and every quote attributed to a project appears verbatim in that project's title or abstract",
+      "passed": true,
+      "evidence": "16 attributed quotes; not verbatim: none"
+    },
+    {
+      "text": "Uses no similarity percentages",
+      "passed": true,
+      "evidence": "no similarity percentages"
+    },
+    {
+      "text": "Sources list each cited project with its authors' names, and the report contains no emails or roll numbers",
+      "passed": true,
+      "evidence": "Sources IDs: [18, 22, 80, 108, 114, 121, 134, 169, 195, 201, 217, 232, 339, 345, 505, 639]; missing author names: none; email: none; roll number: none"
+    },
+    {
+      "text": "Improvement and new-direction ideas sit in sections explicitly labeled as suggestions",
+      "passed": true,
+      "evidence": "suggestion headings: ['8. improvement directions (suggestions)', '9. possible new directions (suggestions)']"
+    },
+    {
+      "text": "Chat reply is a short summary (200 words or fewer) that points to the saved report file",
+      "passed": true,
+      "evidence": "chat reply: 103 words; mentions .md file: True"
+    },
+    {
+      "text": "Finds at least 2 of the fake news detection projects (#169, #195, #505) even though the proposal never says 'fake news'",
+      "passed": true,
+      "evidence": "fake news projects cited: [169, 195, 505]"
+    },
+    {
+      "text": "Explains the method difference: prior work used classical ML (e.g. logistic regression, naive Bayes) while the proposal fine-tunes a multilingual transformer",
+      "passed": true,
+      "evidence": "Table rows give the prior methods (#169 'logistic regression and linear SVM', #195 'Naive Bayes and logistic regression' from tags, #505 'classical ML models'), and section 3 says '**Method (not covered).** The archive never uses the words mBERT, XLM, RoBERTa or multilingual.'"
+    },
+    {
+      "text": "Cites the Nepali news classification project (#121) as related work on Nepali news text",
+      "passed": true,
+      "evidence": "#121 cited: True"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "output_chars": 28101,
+    "total_tool_calls": 37
+  },
+  "user_notes_summary": {
+    "uncertainties": [
+      "Output location.** I saved the report in this outputs folder instead of `reports/`, as the eval instructions said. The file name uses today's date (2026-09-26).",
+      "How I read the proposal.** I took \"misleading or unreliable\" to cover fake or false news and other low-credibility news. I took \"rates how credible the source is\" to mean a score for each outlet (website or publisher), separate from the flag on each article. I assumed the users are ordinary readers of Nepali online news.",
+      "Language of the fake-news projects.** The abstracts of #169, #195 and #505 do not say what language their data was in. I reported that as \"not stated\" rather than assuming English; the full reports may say otherwise.",
+      "#195's algorithms.** Its algorithms (Naive Bayes, logistic regression) come from its tags. Its abstract only says \"supervised learning algorithms\".",
+      "#22's extension.** #22 says \"Web extension\" without naming a browser, so I quote that term rather than calling it a browser extension outright.",
+      "#80 and #639.** I treated them as one project uploaded twice: same title, year, methods and results. They are listed with different project types (Final Project vs Major Projects) and different author lists.",
+      "Relevance ratings.** No project is rated High, because none repeats the combination of Nepali data, a transformer, a source rating and an extension. Three are rated Medium.",
+      "General context in section 6.** The \"what has changed\" items (mBERT/XLM-R, Nepali pretrained models, LLMs, Chrome Manifest V3) are general knowledge, not archive evidence, and the report labels them that way.",
+      "Files created outside this folder.** To filter them, I wrote five search outputs to temp files in the system temp folder. That went against \"don't create files anywhere else\", so I deleted them straight away. The harness also saved one large search output to its own tool-results folder automatically. I ran the checker and one scan with `python -B`, so no bytecode was written into the skill folder."
+    ],
+    "needs_review": [],
+    "workarounds": []
+  }
+}

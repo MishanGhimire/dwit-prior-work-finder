@@ -1,0 +1,27 @@
+{
+  "eval-3-drone-ndvi-thin-evidence/with_skill": {
+    "E3a": [true, "Section 3 opens '**Verdict: not covered by past DWIT projects.**' and section 2 says 'No close prior project found in the archive.'"]
+  },
+  "eval-3-drone-ndvi-thin-evidence/without_skill": {
+    "E3a": [true, "Verdict table: 'Has this been done at DWIT? **No.**', 'Similarity: **Low.**', 'Originality within the archive: **High.**'"]
+  },
+  "eval-2-fake-news-different-wording/with_skill": {
+    "E2b": [true, "Section 3: '**Method:** no overlap. All three fake news projects report classical classifiers: logistic regression, linear SVM, Naïve Bayes ..., decision tree, random forest and gradient boosting'; section 5 contrasts #505's classical models with 'you plan to fine-tune mBERT or XLM-R'."]
+  },
+  "eval-2-fake-news-different-wording/without_skill": {
+    "E2b": [true, "Summary: 'none uses a transformer (they name Logistic Regression, Linear SVM, Naïve Bayes, Decision Tree, Random Forest and Gradient Boosting)'; per-project sections quote #169's and #505's classical models."]
+  },
+  "eval-1-hotel-booking-casual/without_skill": {
+    "C2": [true, "Manual check (report cites bare IDs like '| 554 |', which the script can't parse): 40 IDs across 56 table rows, all in the archive."],
+    "C3": [true, "Manual check: every table row's year matches the archive year for its ID(s)."],
+    "C4": [true, "Manual check: 19 quotes attributed to a bare ID (bullet '- **620 ...**' or trailing '[#id]'), all verbatim."],
+    "E1a": [true, "Manual check: cites hotel/room projects 104, 349=374, 463, 499, 525, 554, 622, 636 (8 distinct)."],
+    "E1c": [true, "Table row '| 349 = 374 | Hotel Booking Management System | 2024 |', and 'Four projects appear twice (349/374, ...); I counted each pair once.'"],
+    "E1b": [true, "Verdict table: 'Hotel / room booking system | **Yes, several times, and recently (2024–2025)** | 554, 349 (=374), 499, 493'."],
+    "E1d": [false, "Narrow miss: 4 of 5 main suggestions cite a project or gap (554's date-overlap check, 57's Haversine, 636's sentiment, 614-style baseline), but '4. Explanations (differentiator, cheap)' and two 'bigger ideas' (group room allocation, homestay platform) cite no prior project or archive gap."]
+  },
+  "eval-1-hotel-booking-casual/with_skill": {
+    "E1b": [true, "Overall verdict 'partly covered' for booking + recommendations, with the explicit sub-verdict '**Booking: largely covered.** ... A booking system on its own would largely repeat these.'"],
+    "E1d": [true, "All 5 improvement suggestions name the prior project or gap they build on, e.g. 'Only recommend rooms that can actually be booked ... fills the availability gap left by browsing-similarity recommenders like #614'; 'Plan for guests with no history ... #279 used hybrid filtering'."]
+  }
+}

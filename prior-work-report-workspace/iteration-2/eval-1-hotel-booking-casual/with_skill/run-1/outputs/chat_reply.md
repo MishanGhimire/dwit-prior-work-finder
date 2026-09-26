@@ -1,0 +1,4 @@
+Partly. Hotel booking itself has been done several times recently at DWIT; the closest are #554 Pahuna Inn (2025, BSc.CSIT) and #493 Travel and Stay Management (2025, BCA).
+"Booking app + recommender" is also a common recipe (bikes #614, cars #475, movies #474, all 2024 final-year projects), but I found no archived project that recommends hotel rooms.
+To make it yours, keep booking simple and make the recommender the point: suggest only rooms free on the guest's dates, rank by stated preferences (budget, trip purpose, group size) and review sentiment instead of browsing history, and measure how good the suggestions are.
+Full report with evidence and more ideas: `prior-work-report-workspace/iteration-2/eval-1-hotel-booking-casual/with_skill/run-1/outputs/2026-09-26-hotel-booking-room-recommendation.md`
