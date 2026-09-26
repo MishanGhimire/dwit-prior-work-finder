@@ -5,37 +5,56 @@ import { useEffect, useState } from "react";
 import { api, type Facets, type Filters, type Project, type Report } from "@/lib/api";
 import { ReportView } from "./report-view";
 
-type Mode = "claude" | "ollama" | "compare";
-type Result = { reports: [string, Report][]; sources: Project[] };
+type Mode = "ollama" | "claude" | "compare";
 
-const MODES: [Mode, string][] = [["claude", "Claude"], ["ollama", "Local model"], ["compare", "Compare both"]];
+const MODES: [Mode, string][] = [["ollama", "Local model"], ["claude", "Claude"], ["compare", "Compare both"]];
 
 export default function Home() {
   const [topic, setTopic] = useState("");
   const [filters, setFilters] = useState<Filters>({});
-  const [mode, setMode] = useState<Mode>("claude");
+  const [mode, setMode] = useState<Mode>("ollama");
   const [facets, setFacets] = useState<Facets | null>(null);
   const [busy, setBusy] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState("");
-  const [result, setResult] = useState<Result | null>(null);
+  const [sources, setSources] = useState<Project[] | null>(null);
+  const [reports, setReports] = useState<[string, Report][] | null>(null);
 
   useEffect(() => {
     api<Facets>("/api/facets").then(setFacets).catch((e) => setError(`Backend not reachable: ${e.message}`));
   }, []);
 
+  useEffect(() => {
+    if (!busy) return;
+    const start = Date.now();
+    const t = setInterval(() => setElapsed(Math.round((Date.now() - start) / 1000)), 1000);
+    return () => clearInterval(t);
+  }, [busy]);
+
+  // Claude and Compare only appear when the backend has an Anthropic key.
+  const modes = MODES.filter(([m]) => m === "ollama" || facets?.models.includes("claude"));
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
+    setElapsed(0);
     setError("");
-    setResult(null);
-    const body = { topic, filters, model: mode === "compare" ? "claude" : mode };
+    setSources(null);
+    setReports(null);
+    const body = { topic, filters, model: mode === "compare" ? "ollama" : mode };
+    // Retrieval takes about a second; show the related projects while the model writes the report.
+    const qs = new URLSearchParams({ q: topic });
+    Object.entries(filters).forEach(([k, v]) => v !== undefined && qs.set(k, String(v)));
+    api<Project[]>(`/api/search?${qs}`).then((s) => setSources((cur) => cur ?? s)).catch(() => {});
     try {
       if (mode === "compare") {
         const r = await api<{ claude: Report; ollama: Report; sources: Project[] }>("/api/compare", body);
-        setResult({ reports: [["Claude", r.claude], ["Local model", r.ollama]], sources: r.sources });
+        setReports([["Local model", r.ollama], ["Claude", r.claude]]);
+        setSources(r.sources);
       } else {
         const r = await api<Report & { sources: Project[] }>("/api/analyze", body);
-        setResult({ reports: [["", r]], sources: r.sources });
+        setReports([["", r]]);
+        setSources(r.sources);
       }
     } catch (e) {
       setError((e as Error).message);
@@ -102,25 +121,30 @@ export default function Home() {
             </select>
           </label>
 
-          <fieldset className="flex gap-3 text-sm">
-            <legend className="sr-only">Model</legend>
-            {MODES.map(([m, label]) => (
-              <label key={m} className="flex items-center gap-1">
-                <input type="radio" name="mode" checked={mode === m} onChange={() => setMode(m)} />
-                {label}
-              </label>
-            ))}
-          </fieldset>
+          {modes.length > 1 && (
+            <fieldset className="flex gap-3 text-sm">
+              <legend className="sr-only">Model</legend>
+              {modes.map(([m, label]) => (
+                <label key={m} className="flex items-center gap-1">
+                  <input type="radio" name="mode" checked={mode === m} onChange={() => setMode(m)} />
+                  {label}
+                </label>
+              ))}
+            </fieldset>
+          )}
 
           <button
             disabled={busy}
             className="ml-auto rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
           >
-            {busy ? "Analysing…" : "Find prior work"}
+            {busy ? `Writing report… ${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}` : "Find prior work"}
           </button>
         </div>
         {busy && mode !== "claude" && (
-          <p className="text-sm text-zinc-500">The local model runs on CPU and can take several minutes.</p>
+          <p role="status" className="text-sm text-zinc-500">
+            The local model runs on this computer&apos;s CPU and usually needs several minutes. The related projects are
+            shown below as soon as they are found.
+          </p>
         )}
       </form>
 
@@ -130,16 +154,20 @@ export default function Home() {
         </p>
       )}
 
-      {result && (
+      {sources && (
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_16rem]">
           <div className="flex min-w-0 flex-col gap-8 xl:flex-row">
-            {result.reports.map(([title, r]) => <ReportView key={title} title={title} report={r} />)}
+            {reports ? (
+              reports.map(([title, r]) => <ReportView key={title} title={title} report={r} />)
+            ) : (
+              <p className="text-sm text-zinc-500">{busy ? "The report is being written…" : ""}</p>
+            )}
           </div>
           <aside>
             <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Retrieved projects</h2>
             <p className="mt-1 text-xs text-zinc-500">In retrieval order. Relevance is judged in the report, not here.</p>
             <ol className="mt-2 space-y-2 text-sm">
-              {result.sources.map((p) => (
+              {sources.map((p) => (
                 <li key={p.id}>
                   <Link href={`/projects/${p.id}`} className="underline underline-offset-2">
                     #{p.id} {p.title}

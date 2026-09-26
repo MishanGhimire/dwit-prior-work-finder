@@ -1,11 +1,11 @@
 # DWIT Prior-Work RAG - Architecture Reference
 
-**Last Updated:** 2026-09-26   **Branch:** `main`   **Iteration:** 8 of 8 - refinement (iteration 4 Claude run blocked on `ANTHROPIC_API_KEY`)
+**Last Updated:** 2026-09-26   **Branch:** `dev`   **Iteration:** 8 of 8 - refinement. **Decision 2026-09-26:** generation runs on the local Ollama model only; no Anthropic API key will be used.
 
 ## Open blockers
 | # | Blocker | Blocks | Owner | How to close |
 |---|---|---|---|---|
-| 1 | `ANTHROPIC_API_KEY` is empty in `.env` | Iteration 4 (live Claude report) and the Claude vs local comparison in iteration 7. Claude code paths are unit-tested but have never called the API. | Project team | Add the key to `.env`, then run `docker compose restart api` and `docker compose exec api python -m eval.run --gen 3`. Claude reports should come back with `check: []`. |
+| ~~1~~ | ~~`ANTHROPIC_API_KEY` is empty~~ Closed by decision 2026-09-26: local Ollama only. The Claude path stays in the code (unit-tested, never called live) and the UI offers it only when a key is set. The spec's Claude vs local comparison is dropped. | - | - | - |
 | 2 | Relevance labels are drafts (judged from titles by the build agent) | Trustworthy Precision@K / Recall@K in iteration 7 | Supervisors | Review `backend/eval/queries.json`, fix `relevant` ids, set `"confirmed": true`, re-run `make eval`. |
 | 3 | Pinecone is a cloud service; the brief wants on-premise storage | Production use of the abstracts index | Department | Approve Pinecone, or switch to a self-hosted vector store (only `backend/app/retrieve.py` and `backend/app/ingest.py` change). |
 | 4 | Project PDFs are not available (only title, abstract, tags) | Methodology/outcome chunks from the brief's objective 2 | Archive / department | Provide the `pdfs/` folder referenced by `projects.content_path`; add extraction and index the chunks under new `section` values. |
@@ -18,7 +18,7 @@
 | Archive search | Pinecone semantic search (built); BM25 skill script kept as eval baseline | `backend/app/retrieve.py`, `.claude/skills/prior-work-report/scripts/search_projects.py` |
 | MySQL | running: MariaDB 11 in Docker, dump auto-imported | `docker-compose.yml`, `backend/sql/views.sql` |
 | Embeddings | Pinecone-hosted `llama-text-embed-v2`, 1024-d, cosine | `backend/app/ingest.py` |
-| LLM | Claude `claude-opus-5` (env `CLAUDE_MODEL`) / Ollama `qwen2.5:3b` (CPU) | `backend/app/generate.py` |
+| LLM | Ollama `qwen2.5:3b` on CPU (the only model in use); optional Claude `claude-opus-5` path if `ANTHROPIC_API_KEY` is ever set | `backend/app/generate.py` |
 | API | FastAPI | `backend/app/api.py` |
 | Frontend | Next.js 16, Tailwind 4, react-markdown (host, not Docker) | `frontend/` |
 | PDF sections (methodology/outcomes) | planned: PDFs not available | would add `section` values in the same index |
@@ -69,7 +69,8 @@ Online query:
 ## LLM prompts
 `generate.system_prompt()` = a short preamble plus these sections sliced from `.claude/skills/prior-work-report/SKILL.md`: the report template from "Use this structure", and "Grounding rules". The API and the Claude Code skill therefore share one format definition.
 - Enforced rules: cite retrieved IDs only, verbatim quotes, High/Medium/Low relevance with no percentages, evidence (2-7) separate from labeled suggestions (8-9), author names only.
-- For Claude, the system prompt carries `cache_control: ephemeral`.
+- The model writes sections 1-9 only. `normalize()` forces the canonical headings (from the SKILL.md template), marks any missing section as not written instead of inventing it, and builds section 10 (Sources) and the search footer from archive records of the cited projects, so titles, years and authors never come from the model. `stray()` flags citations outside the retrieved set.
+- For Claude (optional), the system prompt carries `cache_control: ephemeral`.
 - Output fences that small models add are stripped.
 
 ## Environment variables (names only)
@@ -93,7 +94,7 @@ Frontend: NEXT_PUBLIC_API_URL= (default http://localhost:8000)
 
 Known weak spot: long topics that stress a language ("Nepali") drift toward generic Nepali-NLP projects (fakenews R@10 0.33).
 
-Generation (2 topics, ollama qwen2.5:3b, same context): hotel 3 checker problems left after repair (missing sections 8-9, one non-verbatim quote), 559 s; fakenews 0 problems, 618 s; no cited ids outside the retrieved set. Claude pending API key.
+Generation (2 topics, ollama qwen2.5:3b, same context): hotel 3 checker problems left after repair (missing sections 8-9, one non-verbatim quote), 559 s; fakenews 0 problems, 618 s; no cited ids outside the retrieved set. Claude not used (local-only decision). These runs predate `normalize()`: the hotel failures (renamed heading, missing sections, a wrong title for #540 in Sources) are what it now fixes.
 
 ## Key boundaries
 | Component | Does | Never |

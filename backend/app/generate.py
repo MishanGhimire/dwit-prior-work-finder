@@ -1,5 +1,11 @@
-"""Retrieved projects -> grounded prior-work report, via Claude or a local Ollama model behind one interface."""
+"""Retrieved projects -> grounded prior-work report, via a local Ollama model (or Claude) behind one interface.
+
+The model writes the analysis (sections 1-9). Code owns the bookkeeping a small model gets wrong:
+canonical headings, the Sources section built from archive records, and flagging citations
+outside the retrieved set.
+"""
 import os
+import re
 from functools import lru_cache
 
 from app.archive import by_id, check, title_only
@@ -11,19 +17,32 @@ retrieved from DWIT's ProjectHub archive. Those retrieved projects are your only
 or describe any other project. You cannot run searches, save files or run scripts; ignore any such
 instructions below. Output only the markdown report, starting with the "# Prior-work report" heading.
 Judge relevance yourself: retrieval order is only a hint, and weak matches are Low or left out.
+Write sections 1 to 9 only, with exactly the headings shown. Do not write section 10 (Sources) or the
+"Searched ..." line: they are added automatically from the archive records.
 
 The report format and rules, from the archive team's guide:
 """
 
 
 @lru_cache(maxsize=1)
-def system_prompt():
-    """The skill's report format + grounding rules, so the API and the skill share one definition."""
+def _skill():
     s = open(os.path.join(SKILL_DIR, "SKILL.md"), encoding="utf-8").read()
     fmt = s[s.index("## 2. Write the report"):s.index("## Other requests")]
     fmt = fmt[fmt.index("Use this structure"):]  # drop the save-to-file / chat-reply instructions
     rules = s[s.index("## Grounding rules"):s.index("Before you reply")]
+    headings = dict((int(n), t.strip()) for n, t in re.findall(r"^## (\d+)\. (.+)$", fmt, re.M))
+    return fmt, rules, headings
+
+
+def system_prompt():
+    """The skill's report format + grounding rules, so the API and the skill share one definition."""
+    fmt, rules, _ = _skill()
     return PREAMBLE + "\n" + fmt + "\n" + rules.strip()
+
+
+def headings():
+    """{1: "Proposed topic", ..., 10: "Sources"} from the SKILL.md template."""
+    return _skill()[2]
 
 
 def context(topic, rows, searched):
@@ -38,15 +57,77 @@ def context(topic, rows, searched):
     return "\n".join(lines)
 
 
+HEAD = re.compile(r"^\s{0,3}#{1,6}\s+\**\s*(?:(\d{1,2})\s*[.):-]?)?\s*(.*?)\**\s*$")
+
+
+def _section_of(line):
+    """Section number for a heading line, by its number or else its words; None for other lines."""
+    m = HEAD.match(line) if line.lstrip().startswith("#") else None
+    if not m:
+        return None
+    if m.group(1) and 1 <= int(m.group(1)) <= 10:
+        return int(m.group(1))
+    words = m.group(2).lower()
+    return next((n for n, t in headings().items() if t.lower().split(" (")[0] in words), None)
+
+
+def sources(body, rows, searched, archive):
+    """Section 10 from archive records of the projects the analysis cites. Titles, years and authors come
+    from the archive, never from the model."""
+    by = {i: p for p in rows for i in (p["id"], *p["duplicates"])}
+    cited = list(dict.fromkeys(by[i]["id"] for i in map(int, re.findall(r"#(\d{1,4})\b", body)) if i in by))
+    out = [f"## 10. {headings()[10]}"]
+    for i in cited:
+        p = by[i]
+        note = "; title only, no abstract in the archive" if title_only(p) else ""
+        out.append(f"- #{p['id']}: {p['title']} ({p['year']}, {p['type']}), by {', '.join(p['authors']) or 'unknown'}{note}")
+        for d in p["duplicates"]:
+            out.append(f"- #{d}: duplicate upload of #{p['id']}, by {', '.join(archive[d]['authors']) or 'unknown'}")
+    if not cited:
+        out.append("- No archived project was cited.")
+    out += ["", f"Searched {searched} using the proposal text as the query."]
+    return "\n".join(out)
+
+
+def normalize(report, topic, rows, searched, archive):
+    """Canonical headings for sections 1-9 (a missing one is marked, not invented), code-built Sources."""
+    title, parts, cur = [], {}, None
+    for line in report.splitlines():
+        n = _section_of(line)
+        if n is None and cur is None and line.startswith("# "):
+            title = [line]
+            continue
+        if n == 10:
+            break  # the model was told not to write Sources; drop whatever it wrote from here on
+        if n:
+            cur = n
+            parts.setdefault(n, [])
+        elif cur:
+            parts[cur].append(line)
+    out = title or [f"# Prior-work report: {topic[:60]}"]
+    for n in range(1, 10):
+        body = "\n".join(parts.get(n, [])).strip()
+        out += ["", f"## {n}. {headings()[n]}", body or "_The model did not write this section._"]
+    body = "\n".join(out)
+    return body + "\n\n" + sources(body, rows, searched, archive)
+
+
+def stray(report, rows):
+    """Cited ids that were not among the retrieved projects: the model went beyond its evidence."""
+    allowed = {i for p in rows for i in (p["id"], *p["duplicates"])}
+    ids = dict.fromkeys(int(i) for i in re.findall(r"#(\d{1,4})\b", report))
+    return [f"#{i} is cited but was not among the retrieved projects" for i in ids if i not in allowed]
+
+
 def chat_model(name):
-    if name == "claude":
-        from langchain_anthropic import ChatAnthropic
-        return ChatAnthropic(model=CLAUDE_MODEL, max_tokens=16000, timeout=600, max_retries=2)
     if name == "ollama":
         from langchain_ollama import ChatOllama
         # ponytail: 3B model on CPU; num_ctx 8192 fits ~10 abstracts plus the prompt.
         return ChatOllama(model=OLLAMA_MODEL, base_url=OLLAMA_BASE_URL, num_ctx=8192, temperature=0.2,
-                          client_kwargs={"timeout": 900})
+                          client_kwargs={"timeout": 1800})
+    if name == "claude":
+        from langchain_anthropic import ChatAnthropic
+        return ChatAnthropic(model=CLAUDE_MODEL, max_tokens=16000, timeout=600, max_retries=2)
     raise ValueError(f"unknown model {name!r}")
 
 
@@ -59,7 +140,7 @@ def text(msg):
     return t.strip()
 
 
-def generate(topic, rows, model="claude", searched="", llm=None, archive=None):
+def generate(topic, rows, model="ollama", searched="", llm=None, archive=None, repair=True):
     """Returns {report_md, check}. check lists grounding problems left after one repair turn ([] = clean)."""
     from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
     llm = llm or chat_model(model)
@@ -68,12 +149,16 @@ def generate(topic, rows, model="claude", searched="", llm=None, archive=None):
     if model == "claude":  # cache the long, fixed system prompt across requests
         sys_content = [{"type": "text", "text": sys_content, "cache_control": {"type": "ephemeral"}}]
     msgs = [SystemMessage(content=sys_content), HumanMessage(content=context(topic, rows, searched))]
-    report = text(llm.invoke(msgs))
-    problems = check(archive, report)
-    if problems:
-        msgs += [AIMessage(content=report), HumanMessage(content=(
+
+    def attempt():
+        raw = text(llm.invoke(msgs))
+        report = normalize(raw, topic, rows, searched, archive)
+        return raw, report, stray(report, rows) + check(archive, report)
+
+    raw, report, problems = attempt()
+    if problems and repair:
+        msgs += [AIMessage(content=raw), HumanMessage(content=(
             "A checker compared your report against the archive and found these problems:\n- "
-            + "\n- ".join(problems) + "\nFix them and return the full corrected report only."))]
-        report = text(llm.invoke(msgs))
-        problems = check(archive, report)
+            + "\n- ".join(problems) + "\nFix them and return the full corrected report (sections 1-9) only."))]
+        raw, report, problems = attempt()
     return {"report_md": report, "check": problems}

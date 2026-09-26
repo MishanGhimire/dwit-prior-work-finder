@@ -18,7 +18,7 @@ export type Report = { report_md: string; check: string[] } | { error: string };
 
 export type Filters = { year_from?: number; year_to?: number; type?: string; stream?: string };
 
-export type Facets = { types: string[]; streams: string[]; years: [number, number] };
+export type Facets = { types: string[]; streams: string[]; years: [number, number]; models: string[] };
 
 export async function api<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch(API + path, {

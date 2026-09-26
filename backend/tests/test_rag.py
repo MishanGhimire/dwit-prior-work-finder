@@ -1,6 +1,8 @@
-"""No db, index or LLM needed: chunking, grouping, filters, prompt and the check/repair loop. Prints ok."""
+"""No db, index or LLM needed: chunking, grouping, filters, prompt, report normalizing and the check/repair loop.
+Prints ok."""
 from app import retrieve
-from app.generate import context, generate, system_prompt
+from app.archive import check
+from app.generate import context, generate, headings, normalize, system_prompt
 from app.ingest import chunks
 
 P = dict(duplicates=[], semester="7", stream="BSc.CSIT", type="Final Project", year=2020, authors=["Bandana Aryal"],
@@ -35,14 +37,14 @@ assert retrieve.pinecone_filter(type="final", stream="bca") == {"type": {"$in": 
 # prompt: the skill's 10-section format and grounding rules, without the file-saving instructions
 sp = system_prompt()
 for s in ("## 1. Proposed topic", "## 7. Potential gaps", "## 10. Sources", "No similarity percentages",
-          "Cite only projects you retrieved"):
+          "Cite only projects you retrieved", "Do not write section 10"):
     assert s in sp, s
 assert "reports/<YYYY-MM-DD>" not in sp and "check_report.py" not in sp
+assert list(headings()) == list(range(1, 11)) and headings()[9] == "Possible new directions (suggestions)"
 ctx = context("fake news", [A, C], "581 archived projects")
 assert "#195 | 2020 |" in ctx and "(none, title only)" in ctx and "Bandana Aryal" in ctx
 
 
-# generate: a report the checker rejects gets exactly one repair turn
 class Fake:
     def __init__(self, *replies):
         self.replies, self.calls = list(replies), []
@@ -53,21 +55,45 @@ class Fake:
 
 
 GOOD = open(__file__.replace("test_rag.py", "good_report.md"), encoding="utf-8").read()
-archive = {195: A, 12: C}
+archive = {195: A, 12: C, 700: B}
+S = "581 archived projects"
+EXPECTED = normalize(GOOD, "fake news", [A], S, archive)
+assert ("## 10. Sources\n- #195: FAKE NEWS DETECTION USING SUPERVISED LEARNING (2020, Final Project), "
+        "by Bandana Aryal") in EXPECTED
+assert check(archive, EXPECTED) == [] and EXPECTED.count("## 10.") == 1
+
+
+def run(*replies, model="ollama"):
+    llm = Fake(*replies)
+    return generate("fake news", [A], model, S, llm=llm, archive=archive), llm
+
+
+# normalize: renamed/unnumbered headings fixed, a missing section marked (not invented), model's Sources replaced
+messy = (GOOD.replace("## 9. Possible new directions (suggestions)", "## 9. Suggestions")
+         .replace("## 4. Evidence", "### Evidence")
+         .replace("## 6. Time gap\nSix years have passed (general context, not archive evidence).\n", "")
+         .replace("by Bandana Aryal", "by Someone Else").replace("(2020, Final Project)", "(2019, Final Project)"))
+fixed = normalize(messy, "fake news", [A], S, archive)
+assert "## 9. Possible new directions (suggestions)" in fixed and "## 4. Evidence" in fixed
+assert "## 6. Time gap\n_The model did not write this section._" in fixed
+assert "Someone Else" not in fixed and "by Bandana Aryal" in fixed
+assert [h for h in fixed.splitlines() if h.startswith("## ")] == [f"## {n}. {t}" for n, t in headings().items()]
+dup = normalize(GOOD, "x", [{**A, "duplicates": [700]}], S, archive)
+assert "- #700: duplicate upload of #195, by Bandana Aryal" in dup
+
+# generate: a report the checker rejects gets exactly one repair turn
 bad = GOOD.replace("#195", "#999", 1)
-llm = Fake(bad, GOOD)
-out = generate("fake news", [A], "ollama", llm=llm, archive=archive)
-assert out == {"report_md": GOOD.strip(), "check": []}, out["check"]
+out, llm = run(bad, GOOD)
+assert out == {"report_md": EXPECTED, "check": []}, out["check"]
 assert len(llm.calls) == 2 and "#999 is not in the archive" in llm.calls[1][-1].content
-assert isinstance(Fake(GOOD).invoke([]).content, str)
+out, _ = run(bad, bad)
+assert out["check"] == ["#999 is cited but was not among the retrieved projects", "#999 is not in the archive"]
+out, llm = run(GOOD.replace("#195", "#12", 1), GOOD)  # a real archive id, but not one that was retrieved
+assert out["check"] == [] and "#12 is cited but was not among the retrieved projects" in llm.calls[1][-1].content
 
-llm = Fake(bad, bad)
-assert generate("x", [A], "ollama", llm=llm, archive=archive)["check"] == ["#999 is not in the archive"]
-
-llm = Fake([{"type": "thinking", "thinking": ""}, {"type": "text", "text": GOOD}])  # Claude block content
-out = generate("x", [A], "claude", llm=llm, archive=archive)
+out, llm = run([{"type": "thinking", "thinking": ""}, {"type": "text", "text": GOOD}], model="claude")
 assert out["check"] == [] and llm.calls[0][0].content[0]["cache_control"] == {"type": "ephemeral"}
 
-llm = Fake("```markdown\n" + GOOD + "\n```")  # fenced output from a small local model
-assert generate("x", [A], "ollama", llm=llm, archive=archive) == {"report_md": GOOD.strip(), "check": []}
+out, _ = run("```markdown\n" + GOOD + "\n```")  # fenced output from a small local model
+assert out == {"report_md": EXPECTED, "check": []}
 print("ok")

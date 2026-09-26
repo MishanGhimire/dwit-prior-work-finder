@@ -1,3 +1,5 @@
+import os
+import threading
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, Optional
@@ -25,7 +27,7 @@ class Filters(BaseModel):
 class Ask(BaseModel):
     topic: str = Field(min_length=10, max_length=4000)
     filters: Filters = Filters()
-    model: Literal["claude", "ollama"] = "claude"
+    model: Literal["ollama", "claude"] = "ollama"
     k: int = Field(10, ge=1, le=20)
 
 
@@ -43,11 +45,22 @@ def searched(f: Filters):
     return note + (f", filters {active}" if active else "")
 
 
+# ponytail: one local report at a time. Ollama on CPU runs requests one after another, and a report keeps
+# running after the browser leaves, so extra clicks silently queued 10-minute jobs. Needs a job queue for many users.
+local_busy = threading.Lock()
+
+
 def run(req: Ask, rows, model):
+    if model == "ollama" and not local_busy.acquire(blocking=False):
+        raise HTTPException(503, "The local model is still writing another report. Try again when it finishes "
+                                 "(a report takes several minutes on this computer).")
     try:
         return generate(req.topic, rows, model, searched(req.filters))
     except Exception as e:  # missing key, model not pulled, provider outage: report which model failed
         raise HTTPException(502, f"{model} generation failed: {e}")
+    finally:
+        if model == "ollama":
+            local_busy.release()
 
 
 def get_rows(topic, f: Filters, k):
@@ -75,7 +88,12 @@ def health():
 def facets():
     rows = projects()
     return {"types": sorted({p["type"] for p in rows}), "streams": sorted({p["stream"] for p in rows}),
-            "years": [min(p["year"] for p in rows), max(p["year"] for p in rows)]}
+            "years": [min(p["year"] for p in rows), max(p["year"] for p in rows)], "models": models()}
+
+
+def models():
+    """The local model always; Claude only when a key is configured."""
+    return ["ollama"] + (["claude"] if os.getenv("ANTHROPIC_API_KEY") else [])
 
 
 @app.get("/api/search")

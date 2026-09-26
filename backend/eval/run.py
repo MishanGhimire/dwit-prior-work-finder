@@ -1,7 +1,7 @@
 """Retrieval and generation evaluation. Writes eval/results.md.
 
   python -m eval.run                 # Precision@K / Recall@K, Pinecone vs BM25 baseline
-  python -m eval.run --gen 3         # + Claude vs Ollama on the same context for the first 3 topics
+  python -m eval.run --gen 3         # + reports for the first 3 topics (Ollama; also Claude if ANTHROPIC_API_KEY is set)
   python -m eval.run --gen 3 --faithfulness   # + deepeval Faithfulness, Claude as judge
 """
 import argparse
@@ -69,13 +69,13 @@ def main():
     out.append("| **mean** | " + " | ".join(f"**{t / len(queries):.2f}**" for t in tot) + " |")
 
     if a.gen:
-        out += ["", "## Generation (same retrieved context for both models)", "",
+        out += ["", "## Generation (same retrieved context for every model)", "",
                 "| Topic | Model | Checker problems | Cited ids outside retrieved set | Faithfulness | Seconds |",
                 "|---|---|---|---|---|---|"]
         for q in queries[:a.gen]:
             rows = retrieve(q["topic"], 10)
             allowed = {i for p in rows for i in [p["id"], *p["duplicates"]]}
-            for model in ("claude", "ollama"):
+            for model in ["ollama"] + (["claude"] if os.getenv("ANTHROPIC_API_KEY") else []):
                 t = time.time()
                 try:
                     r = generate(q["topic"], rows, model, "eval")
