@@ -1,0 +1,256 @@
+[
+ {
+  "key": "hotel",
+  "topic": "A hotel booking web app that recommends rooms to guests based on their preferences",
+  "relevant": [
+   554,
+   499,
+   349,
+   374,
+   493
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "fakenews",
+  "topic": "A browser extension that flags misleading Nepali online news and rates source credibility with a multilingual transformer",
+  "relevant": [
+   169,
+   195,
+   505
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "ndvi",
+  "topic": "Low-cost drones photograph paddy fields, compute NDVI to spot crop stress early, and alert farmers by SMS",
+  "relevant": [
+   206,
+   52
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "attendance",
+  "topic": "Automatically mark classroom attendance by recognising students' faces from a camera",
+  "relevant": [
+   329,
+   556,
+   224,
+   477,
+   634,
+   160
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "signlang",
+  "topic": "Translate hand gestures of deaf people into text in real time",
+  "relevant": [
+   559,
+   338,
+   606,
+   69,
+   210,
+   442
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "handwriting",
+  "topic": "Recognise handwritten Devanagari characters and digits from scanned images",
+  "relevant": [
+   164,
+   219,
+   24,
+   45,
+   253,
+   19
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "stock",
+  "topic": "Forecast share prices on the Nepal Stock Exchange using past trading data",
+  "relevant": [
+   466,
+   503,
+   32
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "leaf",
+  "topic": "Identify diseases in crop leaves from smartphone photos",
+  "relevant": [
+   206,
+   52
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "movierec",
+  "topic": "Suggest films a user will enjoy based on ratings from similar users",
+  "relevant": [
+   631,
+   279,
+   474,
+   16,
+   56
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "chatbot",
+  "topic": "A conversational assistant that answers students' questions about college admissions and notices",
+  "relevant": [
+   491,
+   167,
+   579,
+   513
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "ecommerce",
+  "topic": "An online marketplace where local sellers list handmade products and buyers order them",
+  "relevant": [
+   555,
+   284,
+   541,
+   241,
+   250,
+   37,
+   484,
+   286
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "sentiment",
+  "topic": "Classify whether customer reviews or tweets express positive or negative opinions",
+  "relevant": [
+   34,
+   62,
+   636,
+   33,
+   170,
+   134,
+   80,
+   232
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "plate",
+  "topic": "Read vehicle registration plates from traffic camera images",
+  "relevant": [
+   244,
+   553,
+   346
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "blood",
+  "topic": "Connect people who need blood with nearby willing donors",
+  "relevant": [
+   321,
+   393,
+   417
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "rent",
+  "topic": "Help students find rooms and flats for rent near their college",
+  "relevant": [
+   255,
+   525,
+   104,
+   307
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "music",
+  "topic": "Classify songs by genre from their audio",
+  "relevant": [
+   204,
+   61,
+   135
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "medical",
+  "topic": "Predict whether a patient is likely to have diabetes or heart disease from clinical measurements",
+  "relevant": [
+   131,
+   322,
+   450,
+   230
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "exam",
+  "topic": "A platform where teachers set timed online tests and students' answers are graded automatically",
+  "relevant": [
+   236,
+   46,
+   107,
+   518,
+   603,
+   252,
+   482,
+   216
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "transport",
+  "topic": "Show passengers the live location of city buses on a map",
+  "relevant": [
+   111,
+   361
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "jobs",
+  "topic": "Match job seekers' CVs to vacancies posted by employers",
+  "relevant": [
+   506,
+   580,
+   488,
+   298,
+   454,
+   476,
+   471,
+   565,
+   171,
+   487,
+   304
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "summarize",
+  "topic": "Produce short summaries of long Nepali news articles",
+  "relevant": [
+   26,
+   207
+  ],
+  "confirmed": false
+ },
+ {
+  "key": "parking",
+  "topic": "Show drivers which parking spaces are free and let them reserve one",
+  "relevant": [
+   483,
+   544
+  ],
+  "confirmed": false
+ }
+]

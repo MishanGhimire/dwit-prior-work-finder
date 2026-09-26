@@ -5,3 +5,6 @@ dev/memory/
 
 # ProjectHub dump: student emails, roll numbers and account data
 sql/*.sql
+
+# eval outputs
+backend/eval/reports/
