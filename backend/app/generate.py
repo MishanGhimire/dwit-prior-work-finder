@@ -58,11 +58,13 @@ def context(topic, rows, searched):
 
 
 HEAD = re.compile(r"^\s{0,3}#{1,6}\s+\**\s*(?:(\d{1,2})\s*[.):-]?)?\s*(.*?)\**\s*$")
+BOLD_HEAD = re.compile(r"^\s{0,3}\*\*\s*(?:(\d{1,2})\s*[.):-]?)?\s*([^*]+?)\s*:?\s*\*\*\s*:?\s*$")  # **1. Proposed topic**
 
 
 def _section_of(line):
-    """Section number for a heading line, by its number or else its words; None for other lines."""
-    m = HEAD.match(line) if line.lstrip().startswith("#") else None
+    """Section number for a heading line (markdown or a whole-line bold heading), by its number or else its
+    words; None for other lines."""
+    m = HEAD.match(line) if line.lstrip().startswith("#") else BOLD_HEAD.match(line)
     if not m:
         return None
     if m.group(1) and 1 <= int(m.group(1)) <= 10:
@@ -89,21 +91,44 @@ def sources(body, rows, searched, archive):
     return "\n".join(out)
 
 
+def table_facts(lines, rows):
+    """In the related-projects table, the project, year and type cells come from the archive record."""
+    by = {i: p for p in rows for i in (p["id"], *p["duplicates"])}
+    out = []
+    for line in lines:
+        cells = line.strip().strip("|").split("|")
+        m = re.match(r"\s*#(\d{1,4})\b", cells[0]) if len(cells) >= 5 else None
+        if m and int(m.group(1)) in by:
+            p = by[int(m.group(1))]
+            cells[:3] = [f" #{p['id']} {p['title']} ", f" {p['year']} ", f" {p['type']} "]
+            line = "|" + "|".join(cells) + "|"
+        out.append(line)
+    return out
+
+
 def normalize(report, topic, rows, searched, archive):
-    """Canonical headings for sections 1-9 (a missing one is marked, not invented), code-built Sources."""
-    title, parts, cur = [], {}, None
+    """Canonical headings for sections 1-9 (a missing one is marked, not invented), archive facts in the
+    related-projects table, code-built Sources."""
+    title, parts, cur, loose = [], {}, None, []
     for line in report.splitlines():
         n = _section_of(line)
-        if n is None and cur is None and line.startswith("# "):
-            title = [line]
+        if n is None and cur is None:
+            if line.startswith("# ") and not title:
+                title = [line]
+            else:
+                loose.append(line)  # text before the first recognised section
             continue
         if n == 10:
             break  # the model was told not to write Sources; drop whatever it wrote from here on
         if n:
             cur = n
             parts.setdefault(n, [])
-        elif cur:
+        else:
             parts[cur].append(line)
+    if 1 not in parts:  # a restated topic without its heading is still section 1; else show the proposal itself
+        parts[1] = loose if "\n".join(loose).strip() else [f"As submitted: {' '.join(topic.split())}"]
+    if 2 in parts:
+        parts[2] = table_facts(parts[2], rows)
     out = title or [f"# Prior-work report: {topic[:60]}"]
     for n in range(1, 10):
         body = "\n".join(parts.get(n, [])).strip()
@@ -140,8 +165,12 @@ def text(msg):
     return t.strip()
 
 
-def generate(topic, rows, model="ollama", searched="", llm=None, archive=None, repair=True):
-    """Returns {report_md, check}. check lists grounding problems left after one repair turn ([] = clean)."""
+def generate(topic, rows, model="ollama", searched="", llm=None, archive=None, repair: "bool | None" = None):
+    """Returns {report_md, check}. check lists grounding problems still left ([] = clean).
+
+    repair (default: every model except the local one) sends the problems back for one more pass.
+    ponytail: off for qwen2.5:3b, which never fixed its problems on repair in our runs and doubled a
+    ~6-minute wait; the problems are shown to the reader instead. Revisit with a bigger local model."""
     from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
     llm = llm or chat_model(model)
     archive = archive or by_id()
@@ -156,7 +185,7 @@ def generate(topic, rows, model="ollama", searched="", llm=None, archive=None, r
         return raw, report, stray(report, rows) + check(archive, report)
 
     raw, report, problems = attempt()
-    if problems and repair:
+    if problems and (model != "ollama" if repair is None else repair):
         msgs += [AIMessage(content=raw), HumanMessage(content=(
             "A checker compared your report against the archive and found these problems:\n- "
             + "\n- ".join(problems) + "\nFix them and return the full corrected report (sections 1-9) only."))]

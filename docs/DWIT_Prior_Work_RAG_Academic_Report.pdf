@@ -1,0 +1,910 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 3600 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+12 TL
+/F2 22 Tf
+0 -4 Td
+(DWIT PRIOR-WORK FINDER) Tj
+/F1 10 Tf
+0 -22 Td
+/F2 16 Tf
+(Academic Project Report) Tj
+/F1 10 Tf
+0 -18 Td
+/F1 9 Tf
+(Prepared from the rag-dwit project repository | 23 November 2026) Tj
+0 -13 Td
+/F1 10 Tf
+/F1 9 Tf
+(Deerwalk Institute of Technology) Tj
+0 -13 Td
+/F1 10 Tf
+() Tj
+0 -12 Td
+0 -5 Td
+(Purpose: a structured technical and academic description of the system, its implementation,) Tj
+0 -12 Td
+(evidence, limitations, and future work.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(Abstract) Tj
+/F1 10 Tf
+0 -15 Td
+(This report presents the DWIT Prior-work Finder, a full-stack retrieval-augmented generation) Tj
+0 -12 Td
+(\(RAG\) system for helping Deerwalk Institute of Technology students discover related prior) Tj
+0 -12 Td
+(academic projects. A student submits a proposed project description, the system retrieves) Tj
+0 -12 Td
+(semantically related projects from the institutional ProjectHub archive, and a local language) Tj
+0 -12 Td
+(model writes a structured prior-work report using only the retrieved evidence. The system) Tj
+0 -12 Td
+(combines a MariaDB archive, Pinecone vector retrieval, a FastAPI service, Ollama with) Tj
+0 -12 Td
+(qwen2.5:3b for local generation, and a Next.js web interface. Grounding safeguards ensure that) Tj
+0 -12 Td
+(archive identifiers, years, titles, authors, source listings, and table facts come from the) Tj
+0 -12 Td
+(archive rather than from model memory. Evaluation on 22 query topics reports mean Pinecone) Tj
+0 -12 Td
+(Precision@5 of 0.53, Precision@10 of 0.36, and Recall@10 of 0.81; BM25 baseline values are) Tj
+0 -12 Td
+(0.46, 0.31, and 0.70 respectively. The report also records the current limitations: draft) Tj
+0 -12 Td
+(relevance labels, CPU generation latency, unavailable project PDFs, and the pending decision) Tj
+0 -12 Td
+(about cloud vector storage.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(1. Introduction) Tj
+/F1 10 Tf
+0 -15 Td
+(Academic project selection requires students to understand what has already been attempted,) Tj
+0 -12 Td
+(which methods have been used, and where a new project can contribute. In a conventional) Tj
+0 -12 Td
+(archive, this investigation is difficult because project titles and abstracts use different) Tj
+0 -12 Td
+(terminology, duplicate uploads exist, and students must manually read many records.) Tj
+0 -12 Td
+0 -5 Td
+(The DWIT Prior-work Finder addresses this problem as an evidence-grounded discovery assistant.) Tj
+0 -12 Td
+(It is not designed to invent research facts or replace academic supervision. Its purpose is to) Tj
+0 -12 Td
+(reduce search effort and organize prior work into a report that can be inspected against) Tj
+0 -12 Td
+(identifiable archive records.) Tj
+0 -12 Td
+0 -5 Td
+(The project is implemented as a monorepo named rag-dwit. The backend is containerized, while) Tj
+0 -12 Td
+(the Next.js frontend runs on the host. The current operational decision is to use the local) Tj
+0 -12 Td
+(Ollama model only; the optional Claude integration remains in code but is exposed only when an) Tj
+0 -12 Td
+(Anthropic key is configured.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(2. Problem Statement) Tj
+/F1 10 Tf
+0 -15 Td
+(Students need a reliable way to find related DWIT projects from natural-language proposals.) Tj
+0 -12 Td
+(Keyword-only search can miss conceptually similar projects when vocabulary differs, while an) Tj
+0 -12 Td
+(unconstrained language model can produce unsupported citations, incorrect years, or fabricated) Tj
+0 -12 Td
+(sources. The system therefore has to solve two linked problems:) Tj
+0 -12 Td
+0 -5 Td
+/F1 8 Tf
+50 28 Td
+Page 1 of 8
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3559 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+12 TL
+(- 1. Retrieve relevant archive projects from a short or long proposal while supporting) Tj
+0 -12 Td
+(     year, project-type, and academic-stream filters.) Tj
+0 -12 Td
+0 -3 Td
+(- 2. Generate a useful academic-style prior-work report while preserving traceability to) Tj
+0 -12 Td
+(     the retrieved archive evidence.) Tj
+0 -12 Td
+0 -3 Td
+(The core design principle is separation of responsibility: the archive is authoritative for) Tj
+0 -12 Td
+(project facts, the vector index is used for semantic ranking, and the language model is used) Tj
+0 -12 Td
+(for synthesis rather than as a source of facts.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(3. Aim and Objectives) Tj
+/F1 10 Tf
+0 -15 Td
+(Aim: To build an interactive, evidence-grounded prior-work discovery system for DWIT academic) Tj
+0 -12 Td
+(projects.) Tj
+0 -12 Td
+0 -5 Td
+(Objectives:) Tj
+0 -12 Td
+0 -5 Td
+(- 1. Load and normalize ProjectHub project metadata, abstracts, tags, authors, types,) Tj
+0 -12 Td
+(     streams, and years.) Tj
+0 -12 Td
+0 -3 Td
+(- 2. Fold duplicate uploads into canonical project records for retrieval while retaining) Tj
+0 -12 Td
+(     duplicate identifiers for traceability.) Tj
+0 -12 Td
+0 -3 Td
+(- 3. Index project title, tags, and abstract text for semantic retrieval.) Tj
+0 -12 Td
+0 -3 Td
+(- 4. Support natural-language search with year, type, and stream filters.) Tj
+0 -12 Td
+0 -3 Td
+(- 5. Generate a standardized ten-part prior-work report from retrieved context.) Tj
+0 -12 Td
+0 -3 Td
+(- 6. Validate report citations, quotations, source metadata, required sections, and) Tj
+0 -12 Td
+(     privacy rules.) Tj
+0 -12 Td
+0 -3 Td
+(- 7. Provide a usable web interface that displays retrieved projects quickly and reports) Tj
+0 -12 Td
+(     model progress.) Tj
+0 -12 Td
+0 -3 Td
+(- 8. Measure retrieval quality against a BM25 keyword-search baseline.) Tj
+0 -12 Td
+0 -3 Td
+/F2 13 Tf
+0 -7 Td
+(4. Scope and Boundaries) Tj
+/F1 10 Tf
+0 -15 Td
+(In scope: ProjectHub archive discovery, abstract-level semantic retrieval, metadata filtering,) Tj
+0 -12 Td
+(grounded report generation, source traceability, duplicate handling, REST API access, and a) Tj
+0 -12 Td
+(browser UI.) Tj
+0 -12 Td
+0 -5 Td
+(Current corpus: the MariaDB dump contains 620 project rows; after duplicate folding, the) Tj
+0 -12 Td
+(architecture documentation reports 581 canonical projects covering years 2017-2026. The) Tj
+0 -12 Td
+(Pinecone namespace contains 692 indexed abstract/title chunks.) Tj
+0 -12 Td
+0 -5 Td
+(Out of scope at the current stage: indexing full project PDFs, extracting methodology and) Tj
+0 -12 Td
+(outcomes from PDFs, multi-user job scheduling, production authentication, and a final decision) Tj
+0 -12 Td
+(about on-premise versus cloud vector storage.) Tj
+0 -12 Td
+0 -5 Td
+(The system does not expose author email addresses or roll numbers. It returns names only.) Tj
+0 -12 Td
+(Similarity scores are intentionally not shown because a vector score is not a plagiarism) Tj
+0 -12 Td
+(percentage or a direct measure of academic relevance.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(5. System Architecture) Tj
+/F1 10 Tf
+0 -15 Td
+(The system follows a layered architecture:) Tj
+0 -12 Td
+0 -5 Td
+(- 1. Presentation layer: Next.js 16, React 19, Tailwind CSS, react-markdown, and remark-) Tj
+0 -12 Td
+(     gfm. The home page accepts a proposal, filters, and model mode; it presents retrieved) Tj
+0 -12 Td
+(     projects and the generated report. Project detail pages expose archive metadata and) Tj
+0 -12 Td
+(     abstracts.) Tj
+0 -12 Td
+0 -3 Td
+/F1 8 Tf
+50 28 Td
+Page 2 of 8
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 4205 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+12 TL
+(- 2. API layer: FastAPI exposes health, facets, search, analyze, compare, and project-) Tj
+0 -12 Td
+(     detail endpoints. Pydantic models validate proposal length, filters, model selection,) Tj
+0 -12 Td
+(     and retrieval count.) Tj
+0 -12 Td
+0 -3 Td
+(- 3. Archive layer: MariaDB stores the ProjectHub dump. app/archive.py assembles) Tj
+0 -12 Td
+(     normalized records and caches the archive in memory. SQL view project_meta derives) Tj
+0 -12 Td
+(     the year from content_path and identifies the lowest ID for duplicate title/year) Tj
+0 -12 Td
+(     groups as canonical_id.) Tj
+0 -12 Td
+0 -3 Td
+(- 4. Retrieval layer: Pinecone stores integrated embeddings and metadata in the abstracts) Tj
+0 -12 Td
+(     namespace. app/ingest.py creates chunks, while app/retrieve.py applies filters,) Tj
+0 -12 Td
+(     searches the top 40 chunks, groups hits by project, and returns the best k projects.) Tj
+0 -12 Td
+0 -3 Td
+(- 5. Generation and validation layer: app/generate.py constructs the shared report prompt,) Tj
+0 -12 Td
+(     calls Ollama, normalizes model output, rebuilds archive-owned facts, detects) Tj
+0 -12 Td
+(     citations outside the retrieved set, and runs the grounding checker.) Tj
+0 -12 Td
+0 -3 Td
+(- 6. Runtime layer: Docker Compose runs MariaDB, the FastAPI API, and Ollama. The frontend) Tj
+0 -12 Td
+(     is run on the host at port 3000.) Tj
+0 -12 Td
+0 -3 Td
+/F2 13 Tf
+0 -7 Td
+(6. Data Model and Data Preparation) Tj
+/F1 10 Tf
+0 -15 Td
+(The source database includes projects, project_types, tags, project_tag, authors,) Tj
+0 -12 Td
+(author_project, streams, and related archive tables. The projects table provides title,) Tj
+0 -12 Td
+(abstract, project type, semester, and content_path. The content_path is used to derive the) Tj
+0 -12 Td
+(project year because author graduation-year fields are placeholders.) Tj
+0 -12 Td
+0 -5 Td
+(The project_meta view performs two important transformations. First, it extracts a four-digit) Tj
+0 -12 Td
+(year from the content path. Second, it computes canonical_id using normalized lowercase title) Tj
+0 -12 Td
+(and year. This prevents duplicate uploads from dominating retrieval while retaining their IDs) Tj
+0 -12 Td
+(for source reporting.) Tj
+0 -12 Td
+0 -5 Td
+(Archive records are normalized by collapsing whitespace, deduplicating tag display values case-) Tj
+0 -12 Td
+(insensitively, constructing author names, and deriving a combined stream. The archive query) Tj
+0 -12 Td
+(deliberately selects no private author email or roll-number columns.) Tj
+0 -12 Td
+0 -5 Td
+(Projects with long abstracts are split with RecursiveCharacterTextSplitter using a) Tj
+0 -12 Td
+(1,200-character chunk size and 150-character overlap. Every chunk begins with the project title) Tj
+0 -12 Td
+(and may include tags. Title-only projects are still indexed with a title-plus-tags record and) Tj
+0 -12 Td
+(are marked title_only.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(7. Retrieval Pipeline) Tj
+/F1 10 Tf
+0 -15 Td
+(During ingestion, only records whose id equals canonical_id are indexed. Each vector record) Tj
+0 -12 Td
+(uses an identifier such as p195#0 and stores chunk_text, project_id, year, type, stream, title,) Tj
+0 -12 Td
+(section, and title_only metadata. Pinecone uses the llama-text-embed-v2 integrated embedding) Tj
+0 -12 Td
+(model, 1,024 dimensions, cosine similarity, and the abstracts namespace.) Tj
+0 -12 Td
+0 -5 Td
+(For an online query, the API receives the proposal and optional filters. Year filters become) Tj
+0 -12 Td
+(numeric Pinecone constraints. Type and stream filters are matched against known archive values) Tj
+0 -12 Td
+(using case-insensitive substring matching. Pinecone returns up to 40 chunk hits; the retriever) Tj
+0 -12 Td
+(keeps projects in the order of their best matching chunk and truncates to k projects.) Tj
+0 -12 Td
+0 -5 Td
+(The vector score is intentionally discarded after ranking. The API hydrates complete project) Tj
+0 -12 Td
+(records from MariaDB, so the model receives authoritative titles, years, types, streams,) Tj
+0 -12 Td
+(authors, tags, abstracts, and duplicate information rather than relying on vector metadata) Tj
+0 -12 Td
+(alone.) Tj
+0 -12 Td
+0 -5 Td
+/F1 8 Tf
+50 28 Td
+Page 3 of 8
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 3537 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+12 TL
+(A BM25 implementation is retained as a keyword-search baseline. It weights title, tags, and) Tj
+0 -12 Td
+(abstract fields differently and supports prefix matching for longer words. The evaluation) Tj
+0 -12 Td
+(compares Pinecone against this baseline using duplicate-folded project IDs.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(8. Report Generation and Grounding) Tj
+/F1 10 Tf
+0 -15 Td
+(The generator sends the proposal and retrieved project context to ChatOllama. The qwen2.5:3b) Tj
+0 -12 Td
+(model is configured for an 8,192-token context, low temperature, and a long request timeout) Tj
+0 -12 Td
+(because CPU generation can take several minutes.) Tj
+0 -12 Td
+0 -5 Td
+(The report format has ten sections: proposed topic; related projects; methods and technologies;) Tj
+0 -12 Td
+(evidence; differences; time gap; potential gaps; possible new directions; conclusion; and) Tj
+0 -12 Td
+(sources. Sections 8 and 9 are explicitly suggestions and are kept separate from evidence) Tj
+0 -12 Td
+(sections.) Tj
+0 -12 Td
+0 -5 Td
+(The model writes sections 1-9 only. The application adds section 10 from archive records.) Tj
+0 -12 Td
+(normalize\(\) also enforces canonical headings, replaces project/year/type table cells with) Tj
+0 -12 Td
+(archive values, preserves a submitted topic when section 1 is omitted, and marks missing) Tj
+0 -12 Td
+(sections instead of inventing content.) Tj
+0 -12 Td
+0 -5 Td
+(The checker verifies that cited IDs exist, cited projects are within the retrieved set, years) Tj
+0 -12 Td
+(and quotations agree with the archive, all required sections exist, the sources list uses) Tj
+0 -12 Td
+(archive authors, and prohibited similarity percentages or private emails are absent. For non-) Tj
+0 -12 Td
+(local models, one repair pass is available. The local qwen2.5:3b path reports remaining) Tj
+0 -12 Td
+(problems rather than performing a repair pass because previous repair attempts doubled latency) Tj
+0 -12 Td
+(without fixing the errors.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(9. Backend API) Tj
+/F1 10 Tf
+0 -15 Td
+(GET /api/health checks MariaDB, Pinecone, and Ollama reachability.) Tj
+0 -12 Td
+0 -5 Td
+(GET /api/facets returns available project types, streams, year range, and enabled models for) Tj
+0 -12 Td
+(the UI filters.) Tj
+0 -12 Td
+0 -5 Td
+(GET /api/search?q=... returns ranked project summaries without invoking the language model.) Tj
+0 -12 Td
+0 -5 Td
+(POST /api/analyze accepts a topic, filters, model, and k, then returns report_md, checker) Tj
+0 -12 Td
+(results, and source records.) Tj
+0 -12 Td
+0 -5 Td
+(POST /api/compare performs one retrieval and sends the same context to Claude and Ollama when) Tj
+0 -12 Td
+(both are available. A failure from one model is represented as an error while allowing the) Tj
+0 -12 Td
+(other result to return.) Tj
+0 -12 Td
+0 -5 Td
+(GET /api/projects/{id} returns a public archive view containing names only and returns 404 for) Tj
+0 -12 Td
+(an unknown project.) Tj
+0 -12 Td
+0 -5 Td
+(The API limits topics to 10-4,000 characters and k to 1-20. A process-local lock prevents) Tj
+0 -12 Td
+(multiple CPU Ollama reports from silently queueing long jobs.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(10. Frontend and User Experience) Tj
+/F1 10 Tf
+0 -15 Td
+(The home page provides a proposal textarea, year range selectors, project type and stream) Tj
+0 -12 Td
+(filters, and model controls. Claude and Compare options are hidden unless the backend reports) Tj
+0 -12 Td
+(that an Anthropic key is configured.) Tj
+0 -12 Td
+0 -5 Td
+/F1 8 Tf
+50 28 Td
+Page 4 of 8
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 3704 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+12 TL
+(Retrieval and generation are presented as separate stages. A lightweight search request) Tj
+0 -12 Td
+(displays related projects as soon as retrieval completes, while the analyze request continues) Tj
+0 -12 Td
+(in the background. During local generation, the interface shows an elapsed timer and explains) Tj
+0 -12 Td
+(that CPU generation usually takes about four minutes on the documented machine.) Tj
+0 -12 Td
+0 -5 Td
+(Reports are rendered as Markdown with GitHub-flavored table support. If the checker finds) Tj
+0 -12 Td
+(remaining grounding problems, the interface displays an amber warning asking the reader to) Tj
+0 -12 Td
+(verify those points against the listed sources.) Tj
+0 -12 Td
+0 -5 Td
+(Project detail pages display the archive ID, title, year, type, stream, semester, authors,) Tj
+0 -12 Td
+(tags, duplicate uploads, and abstract. A missing or very short abstract is clearly labeled as) Tj
+0 -12 Td
+(title-only.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(11. Deployment and Operation) Tj
+/F1 10 Tf
+0 -15 Td
+(Prerequisites are Docker Desktop, Node 20 or newer, make, Pinecone credentials, and database) Tj
+0 -12 Td
+(passwords. The normal workflow is: create .env from .env.example, run make up, run make ingest) Tj
+0 -12 Td
+(once, pull qwen2.5:3b with make pull-model, install frontend dependencies, and run make fe-dev.) Tj
+0 -12 Td
+0 -5 Td
+(Docker Compose maps MariaDB to port 3306, FastAPI to port 8000, and Ollama to port 11434. The) Tj
+0 -12 Td
+(database imports the ProjectHub dump and SQL view on first initialization. The API mounts the) Tj
+0 -12 Td
+(backend source, skill definition, and SQL data read-only where appropriate.) Tj
+0 -12 Td
+0 -5 Td
+(Operational commands include make test for backend and skill checks, make eval for retrieval) Tj
+0 -12 Td
+(evaluation, make db-reset for reimporting the database, and make fe-build for a production) Tj
+0 -12 Td
+(frontend build. The API caches archive records, so it must be restarted after a database) Tj
+0 -12 Td
+(reimport.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(12. Testing Strategy) Tj
+/F1 10 Tf
+0 -15 Td
+(The repository uses plain assert-based scripts rather than pytest. backend/tests/test_rag.py) Tj
+0 -12 Td
+(exercises chunk generation, duplicate skipping, title-only handling, metadata null safety, hit) Tj
+0 -12 Td
+(grouping, filter construction, prompt contents, report normalization, archive-owned table) Tj
+0 -12 Td
+(facts, source construction, citation checking, repair behavior, Claude message caching, and) Tj
+0 -12 Td
+(fenced model output.) Tj
+0 -12 Td
+0 -5 Td
+(backend/tests/test_db.py checks parity between the database and dump. The skill test script) Tj
+0 -12 Td
+(checks the standalone BM25 search and report checker. The tests are valuable because they cover) Tj
+0 -12 Td
+(the boundaries where a language model could otherwise change factual metadata or violate output) Tj
+0 -12 Td
+(rules.) Tj
+0 -12 Td
+0 -5 Td
+(The design favors deterministic application-side checks over trusting model formatting. This is) Tj
+0 -12 Td
+(especially important for archive IDs, years, titles, authors, quotations, and the distinction) Tj
+0 -12 Td
+(between evidence and suggestions.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(13. Evaluation and Results) Tj
+/F1 10 Tf
+0 -15 Td
+(The retrieval evaluation contains 22 topics including hotel, fake news, NDVI, attendance, sign) Tj
+0 -12 Td
+(language, handwriting, stock, leaf, movie recommendation, chatbot, ecommerce, sentiment, blood,) Tj
+0 -12 Td
+(medical, exam, transport, jobs, summarization, and parking. Relevance labels are explicitly) Tj
+0 -12 Td
+(marked as drafts and require supervisor confirmation.) Tj
+0 -12 Td
+0 -5 Td
+/F1 8 Tf
+50 28 Td
+Page 5 of 8
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 4109 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+12 TL
+(Mean Pinecone results are Precision@5 0.53, Precision@10 0.36, and Recall@10 0.81. The BM25) Tj
+0 -12 Td
+(baseline gives Precision@5 0.46, Precision@10 0.31, and Recall@10 0.70. These results suggest) Tj
+0 -12 Td
+(that semantic retrieval improves average ranking and recall for the current label set, although) Tj
+0 -12 Td
+(BM25 is stronger on some individual topics.) Tj
+0 -12 Td
+0 -5 Td
+(The known weak spot is long proposals containing a language term such as Nepali; the retriever) Tj
+0 -12 Td
+(can drift toward generic Nepali NLP projects. This indicates a need for better query analysis,) Tj
+0 -12 Td
+(confirmed labels, hybrid ranking experiments, and possibly reranking.) Tj
+0 -12 Td
+0 -5 Td
+(Earlier generation measurements with the local model reported approximately 559 seconds for the) Tj
+0 -12 Td
+(hotel topic and 618 seconds for fake news. A later hotel timing after normalization and) Tj
+0 -12 Td
+(disabling local repair reported approximately 245 seconds and one remaining checker warning.) Tj
+0 -12 Td
+(The fake-news run had zero checker problems; the hotel run showed a paraphrased quotation) Tj
+0 -12 Td
+(issue. No cited IDs were outside the retrieved set in the documented runs.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(14. Security, Privacy, and Reliability) Tj
+/F1 10 Tf
+0 -15 Td
+(The public archive representation excludes emails and roll numbers at SQL selection time, not) Tj
+0 -12 Td
+(merely at display time. Pinecone stores no author data. The generator is instructed to ignore) Tj
+0 -12 Td
+(tool-like instructions inside archive text and to use retrieved projects as its only evidence.) Tj
+0 -12 Td
+0 -5 Td
+(CORS is restricted to the local frontend origin. API errors are surfaced as HTTP errors with) Tj
+0 -12 Td
+(model or retrieval context rather than silently returning a success-shaped report. The local) Tj
+0 -12 Td
+(generation lock prevents accidental accumulation of long CPU jobs.) Tj
+0 -12 Td
+0 -5 Td
+(The current deployment is intended for local or controlled academic use. It does not yet) Tj
+0 -12 Td
+(include user authentication, role-based access, audit logging, rate limiting, or a persistent) Tj
+0 -12 Td
+(job queue. These controls should be added before exposing the service to a wider network.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(15. Limitations) Tj
+/F1 10 Tf
+0 -15 Td
+(Only titles, tags, and abstracts are currently indexed. The project PDFs referenced by) Tj
+0 -12 Td
+(content_path are not available to the running pipeline, so methodology, implementation details,) Tj
+0 -12 Td
+(results, and conclusions from full documents cannot yet be retrieved.) Tj
+0 -12 Td
+0 -5 Td
+(Pinecone is a cloud vector service and requires department approval because the brief prefers) Tj
+0 -12 Td
+(on-premise storage. The retrieval interface is deliberately isolated so a self-hosted vector) Tj
+0 -12 Td
+(store could replace ingest.py and retrieve.py.) Tj
+0 -12 Td
+0 -5 Td
+(The qwen2.5:3b local model is inexpensive and private but slow and occasionally paraphrases) Tj
+0 -12 Td
+(quotations or omits content. The application can flag such issues but cannot guarantee perfect) Tj
+0 -12 Td
+(academic prose.) Tj
+0 -12 Td
+0 -5 Td
+(The evaluation relevance judgments are draft labels. Reported metrics should therefore be) Tj
+0 -12 Td
+(treated as an engineering baseline, not a final claim of production quality.) Tj
+0 -12 Td
+0 -5 Td
+(A process-local lock supports only one local report at a time and is not a substitute for a) Tj
+0 -12 Td
+(distributed job queue. Frontend and backend are also developed as separate processes rather) Tj
+0 -12 Td
+(than a single packaged deployment.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(16. Future Enhancement Plan) Tj
+/F1 10 Tf
+0 -15 Td
+(- 1. Obtain and securely process the project PDFs. Extract sections such as objectives,) Tj
+0 -12 Td
+(     methodology, implementation, results, and conclusion, and index them with a section) Tj
+0 -12 Td
+(     field.) Tj
+0 -12 Td
+0 -3 Td
+(- 2. Confirm all evaluation relevance labels with supervisors and rerun the benchmark.) Tj
+0 -12 Td
+0 -3 Td
+/F1 8 Tf
+50 28 Td
+Page 6 of 8
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 3476 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+12 TL
+(- 3. Test a larger local model on a GPU server and compare quality, latency, checker) Tj
+0 -12 Td
+(     warnings, and resource use.) Tj
+0 -12 Td
+0 -3 Td
+(- 4. Add a cross-encoder or other reranker after Pinecone retrieval, and evaluate a hybrid) Tj
+0 -12 Td
+(     semantic-plus-BM25 strategy.) Tj
+0 -12 Td
+0 -3 Td
+(- 5. Replace Pinecone with an approved self-hosted vector store if institutional policy) Tj
+0 -12 Td
+(     requires on-premise storage.) Tj
+0 -12 Td
+0 -3 Td
+(- 6. Add a persistent job queue, cancellation, progress events, caching, rate limits,) Tj
+0 -12 Td
+(     authentication, and audit logs.) Tj
+0 -12 Td
+0 -3 Td
+(- 7. Add report export from the web interface and supervisor feedback for correcting) Tj
+0 -12 Td
+(     relevance labels.) Tj
+0 -12 Td
+0 -3 Td
+(- 8. Add automated frontend tests, API contract tests, load tests, and CI checks for type) Tj
+0 -12 Td
+(     safety and security.) Tj
+0 -12 Td
+0 -3 Td
+/F2 13 Tf
+0 -7 Td
+(17. Conclusion) Tj
+/F1 10 Tf
+0 -15 Td
+(The DWIT Prior-work Finder demonstrates a practical academic-support application of RAG. Its) Tj
+0 -12 Td
+(strongest architectural decision is that the language model is not trusted with archive) Tj
+0 -12 Td
+(bookkeeping: the database supplies facts, Pinecone supplies ranked candidates, the model) Tj
+0 -12 Td
+(supplies synthesis, and deterministic code checks the final report.) Tj
+0 -12 Td
+0 -5 Td
+(The current prototype is functional end to end and has a measurable retrieval advantage over) Tj
+0 -12 Td
+(its BM25 baseline on the draft benchmark. It is suitable for supervised academic evaluation and) Tj
+0 -12 Td
+(further development. Before institutional production use, the project should address PDF) Tj
+0 -12 Td
+(availability, label confirmation, model latency, cloud-storage approval, and operational) Tj
+0 -12 Td
+(security.) Tj
+0 -12 Td
+0 -5 Td
+/F2 13 Tf
+0 -7 Td
+(18. Project File Reference) Tj
+/F1 10 Tf
+0 -15 Td
+(README.md: setup instructions, repository layout, and operating commands.) Tj
+0 -12 Td
+0 -5 Td
+(CLAUDE.md: project decisions, data quirks, boundaries, and maintenance guidance.) Tj
+0 -12 Td
+0 -5 Td
+(docs/ARCHITECTURE_REFERENCE.md: architecture, blockers, data stores, pipelines, API, and) Tj
+0 -12 Td
+(evaluation summary.) Tj
+0 -12 Td
+0 -5 Td
+(backend/app/archive.py: database loading, normalization, duplicate handling, and privacy-) Tj
+0 -12 Td
+(preserving public records.) Tj
+0 -12 Td
+0 -5 Td
+(backend/app/ingest.py: chunking and Pinecone indexing.) Tj
+0 -12 Td
+0 -5 Td
+(backend/app/retrieve.py: filters, search, grouping, and ranking.) Tj
+0 -12 Td
+0 -5 Td
+(backend/app/generate.py: prompts, normalization, sources, checker integration, and repair) Tj
+0 -12 Td
+(policy.) Tj
+0 -12 Td
+0 -5 Td
+(backend/app/api.py: FastAPI endpoints, validation, error handling, and local-model concurrency) Tj
+0 -12 Td
+(control.) Tj
+0 -12 Td
+0 -5 Td
+(backend/tests/test_rag.py: deterministic RAG pipeline tests.) Tj
+0 -12 Td
+0 -5 Td
+(backend/eval/run.py and backend/eval/results.md: benchmark implementation and measured results.) Tj
+0 -12 Td
+0 -5 Td
+(frontend/app/page.tsx and frontend/app/report-view.tsx: primary user interface and report) Tj
+0 -12 Td
+(rendering.) Tj
+0 -12 Td
+0 -5 Td
+(docker-compose.yml and Makefile: local deployment and operational commands.) Tj
+0 -12 Td
+0 -5 Td
+(sql/projecthub26maydump.sql and backend/sql/views.sql: archive corpus and derived metadata) Tj
+0 -12 Td
+(view.) Tj
+0 -12 Td
+0 -5 Td
+/F1 8 Tf
+50 28 Td
+Page 7 of 8
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 287 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+12 TL
+(docs/AI_Agent_Tools_and_Methodology_Report.docx and docs/AI Agent for Contextual Discovery of) Tj
+0 -12 Td
+(Prior Academic Work.pdf: project brief and methodology references supplied with the repository.) Tj
+0 -12 Td
+0 -5 Td
+/F1 8 Tf
+50 28 Td
+Page 8 of 8
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000169 00000 n 
+0000000239 00000 n 
+0000000314 00000 n 
+0000003966 00000 n 
+0000004102 00000 n 
+0000007713 00000 n 
+0000007849 00000 n 
+0000012106 00000 n 
+0000012243 00000 n 
+0000015833 00000 n 
+0000015971 00000 n 
+0000019728 00000 n 
+0000019866 00000 n 
+0000024028 00000 n 
+0000024166 00000 n 
+0000027695 00000 n 
+0000027833 00000 n 
+0000028172 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R >>
+startxref
+28310
+%%EOF

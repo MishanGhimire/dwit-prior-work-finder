@@ -9,7 +9,7 @@
 | 2 | Relevance labels are drafts (judged from titles by the build agent) | Trustworthy Precision@K / Recall@K in iteration 7 | Supervisors | Review `backend/eval/queries.json`, fix `relevant` ids, set `"confirmed": true`, re-run `make eval`. |
 | 3 | Pinecone is a cloud service; the brief wants on-premise storage | Production use of the abstracts index | Department | Approve Pinecone, or switch to a self-hosted vector store (only `backend/app/retrieve.py` and `backend/app/ingest.py` change). |
 | 4 | Project PDFs are not available (only title, abstract, tags) | Methodology/outcome chunks from the brief's objective 2 | Archive / department | Provide the `pdfs/` folder referenced by `projects.content_path`; add extraction and index the chunks under new `section` values. |
-| 5 | Local model quality and speed (qwen2.5:3b on CPU) | Usable local-only deployment | Department (hardware) | The hotel report still had 3 checker problems after repair, and each report takes ~10 min. Test a 7-8B model on a GPU server by pointing `OLLAMA_BASE_URL` at it. |
+| 5 | Local model quality and speed (qwen2.5:3b on CPU) | Usable local-only deployment | Department (hardware) | About 4 min per report on CPU after the changes below (was ~10-12 min). The model still paraphrases quotes that it presents as verbatim (1 checker problem on the hotel topic), and sometimes skips sections. Test a 7-8B model on a GPU server by pointing `OLLAMA_BASE_URL` at it. |
 | ~~6~~ | ~~`make` is not installed~~ Resolved 2026-09-26: installed `ezwinports.make` 4.4.1 via winget (open a new terminal to pick up PATH). | - | - | - |
 
 ## Built vs planned
@@ -54,7 +54,7 @@ Online query:
 3. Hydrate the projects from MySQL.
 4. Build the prompt from the `SKILL.md` format + grounding rules, with context lines `#id | year | stream | type | title | duplicate uploads`, plus authors, tags and abstract.
 5. Call ChatAnthropic or ChatOllama with the same context.
-6. Run `check_report.check()`. If it finds problems, do one repair turn with them, then return `{report_md, check, sources}`.
+6. Run `normalize()`, `stray()` and `check_report.check()`. Any model except the local one gets one repair turn with the problems. The local model does not, because qwen2.5:3b never fixed its problems on repair and the turn doubled the wait; its leftover problems go to the reader. Return `{report_md, check, sources}`.
 
 ## API endpoints
 | Method | Path | Purpose |
@@ -69,7 +69,7 @@ Online query:
 ## LLM prompts
 `generate.system_prompt()` = a short preamble plus these sections sliced from `.claude/skills/prior-work-report/SKILL.md`: the report template from "Use this structure", and "Grounding rules". The API and the Claude Code skill therefore share one format definition.
 - Enforced rules: cite retrieved IDs only, verbatim quotes, High/Medium/Low relevance with no percentages, evidence (2-7) separate from labeled suggestions (8-9), author names only.
-- The model writes sections 1-9 only. `normalize()` forces the canonical headings (from the SKILL.md template), marks any missing section as not written instead of inventing it, and builds section 10 (Sources) and the search footer from archive records of the cited projects, so titles, years and authors never come from the model. `stray()` flags citations outside the retrieved set.
+- The model writes sections 1-9 only. `normalize()` forces the canonical headings (from the SKILL.md template), recognises bold or unnumbered headings, keeps a heading-less restated topic as section 1, marks any missing section as not written instead of inventing it, takes the related-projects table's project/year/type cells from the archive, and builds section 10 (Sources) and the search footer from archive records of the cited projects, so titles, years and authors never come from the model. `stray()` flags citations outside the retrieved set.
 - For Claude (optional), the system prompt carries `cache_control: ephemeral`.
 - Output fences that small models add are stripped.
 
@@ -95,6 +95,13 @@ Frontend: NEXT_PUBLIC_API_URL= (default http://localhost:8000)
 Known weak spot: long topics that stress a language ("Nepali") drift toward generic Nepali-NLP projects (fakenews R@10 0.33).
 
 Generation (2 topics, ollama qwen2.5:3b, same context): hotel 3 checker problems left after repair (missing sections 8-9, one non-verbatim quote), 559 s; fakenews 0 problems, 618 s; no cited ids outside the retrieved set. Claude not used (local-only decision). These runs predate `normalize()`: the hotel failures (renamed heading, missing sections, a wrong title for #540 in Sources) are what it now fixes.
+
+Hotel topic, timed through `/api/analyze` with the app otherwise idle:
+
+| Version | Seconds | Checker problems | Notes |
+|---|---|---|---|
+| with repair turn (v2) | 728 | 1 (paraphrased quote) | repair did not fix it; section 1 lost; table type wrong |
+| no repair for local (v3) | 245 | 1 (paraphrased quote) | table facts and Sources from archive; section 1 now falls back to the proposal as submitted |
 
 ## Key boundaries
 | Component | Does | Never |

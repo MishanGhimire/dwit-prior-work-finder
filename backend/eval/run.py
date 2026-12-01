@@ -45,6 +45,17 @@ def faithfulness(topic, rows, report):
     return m.score
 
 
+def kept_generation(path):
+    """The previous run's generation section, so a retrieval-only run doesn't erase slow-to-rebuild results."""
+    try:
+        old = open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        return []
+    i = old.find("\n## Generation")
+    return ["", "_Generation results below are from an earlier run (this run was retrieval-only)._",
+            *old[i:].strip("\n").splitlines()] if i >= 0 else []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gen", type=int, default=0, help="topics to run through both LLMs")
@@ -88,7 +99,9 @@ def main():
                 out.append(f"| {q['key']} | {model} | {len(r['check'])} | {stray or 'none'} | {f} | {secs:.0f} |")
                 os.makedirs(os.path.join(HERE, "reports"), exist_ok=True)
                 open(os.path.join(HERE, "reports", f"{q['key']}-{model}.md"), "w", encoding="utf-8").write(r["report_md"])
-        out += ["", f"System prompt: {len(system_prompt())} chars, shared by both models."]
+        out += ["", f"System prompt: {len(system_prompt())} chars, shared by every model."]
+    else:
+        out += kept_generation(os.path.join(HERE, "results.md"))
 
     open(os.path.join(HERE, "results.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("\n".join(out))

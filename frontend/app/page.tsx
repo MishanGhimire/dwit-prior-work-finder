@@ -142,7 +142,7 @@ export default function Home() {
         </div>
         {busy && mode !== "claude" && (
           <p role="status" className="text-sm text-zinc-500">
-            The local model runs on this computer&apos;s CPU and usually needs several minutes. The related projects are
+            The local model runs on this computer&apos;s CPU and usually needs about 4 minutes. The related projects are
             shown below as soon as they are found.
           </p>
         )}

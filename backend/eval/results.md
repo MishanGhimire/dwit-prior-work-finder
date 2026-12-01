@@ -30,6 +30,7 @@
 | parking | 0.20 | 0.20 | 1.00 | 0.20 | 0.10 | 0.50 |
 | **mean** | **0.53** | **0.36** | **0.81** | **0.46** | **0.31** | **0.70** |
 
+_Generation results below are from an earlier run (this run was retrieval-only)._
 ## Generation (same retrieved context for both models)
 
 | Topic | Model | Checker problems | Cited ids outside retrieved set | Faithfulness | Seconds |

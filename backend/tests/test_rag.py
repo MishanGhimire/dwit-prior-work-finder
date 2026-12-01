@@ -63,9 +63,9 @@ assert ("## 10. Sources\n- #195: FAKE NEWS DETECTION USING SUPERVISED LEARNING (
 assert check(archive, EXPECTED) == [] and EXPECTED.count("## 10.") == 1
 
 
-def run(*replies, model="ollama"):
+def run(*replies, model="ollama", repair: "bool | None" = True):
     llm = Fake(*replies)
-    return generate("fake news", [A], model, S, llm=llm, archive=archive), llm
+    return generate("fake news", [A], model, S, llm=llm, archive=archive, repair=repair), llm
 
 
 # normalize: renamed/unnumbered headings fixed, a missing section marked (not invented), model's Sources replaced
@@ -76,8 +76,21 @@ messy = (GOOD.replace("## 9. Possible new directions (suggestions)", "## 9. Sugg
 fixed = normalize(messy, "fake news", [A], S, archive)
 assert "## 9. Possible new directions (suggestions)" in fixed and "## 4. Evidence" in fixed
 assert "## 6. Time gap\n_The model did not write this section._" in fixed
+skipped = normalize(GOOD.replace("## 1. Proposed topic\nA web tool that flags fake news articles.\n", ""),
+                    "Detect  fake news\nin Nepali", [A], S, archive)
+assert "## 1. Proposed topic\nAs submitted: Detect fake news in Nepali" in skipped
 assert "Someone Else" not in fixed and "by Bandana Aryal" in fixed
 assert [h for h in fixed.splitlines() if h.startswith("## ")] == [f"## {n}. {t}" for n, t in headings().items()]
+# bold headings count; a restated topic with no heading stays section 1 instead of being dropped
+bold = GOOD.replace("## 1. Proposed topic\n", "").replace("## 5. Differences", "**5. Differences**")
+fixed = normalize(bold, "fake news", [A], S, archive)
+assert "## 1. Proposed topic\nA web tool that flags fake news articles." in fixed
+assert "## 5. Differences\nThe abstract does not name its dataset." in fixed and "**5." not in fixed
+# the related-projects table takes project, year and type from the archive
+wrong = GOOD.replace("| #195 FAKE NEWS DETECTION USING SUPERVISED LEARNING | 2020 | Final Project |", "| #195 | 2019 | Final Year Project |")
+fixed = normalize(wrong, "fake news", [A], S, archive)
+assert "| #195 FAKE NEWS DETECTION USING SUPERVISED LEARNING | 2020 | Final Project | High | Same problem |" in fixed
+assert "Final Year Project" not in fixed and check(archive, fixed) == []
 dup = normalize(GOOD, "x", [{**A, "duplicates": [700]}], S, archive)
 assert "- #700: duplicate upload of #195, by Bandana Aryal" in dup
 
@@ -93,6 +106,12 @@ assert out["check"] == [] and "#12 is cited but was not among the retrieved proj
 
 out, llm = run([{"type": "thinking", "thinking": ""}, {"type": "text", "text": GOOD}], model="claude")
 assert out["check"] == [] and llm.calls[0][0].content[0]["cache_control"] == {"type": "ephemeral"}
+
+# the local model gets no repair turn by default: problems are reported, not retried
+out, llm = run(bad, GOOD, repair=None)
+assert len(llm.calls) == 1 and "#999 is not in the archive" in out["check"]
+out, llm = run(bad, GOOD, model="claude", repair=None)
+assert len(llm.calls) == 2 and out["check"] == []
 
 out, _ = run("```markdown\n" + GOOD + "\n```")  # fenced output from a small local model
 assert out == {"report_md": EXPECTED, "check": []}

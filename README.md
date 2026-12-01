@@ -11,7 +11,7 @@ Needs Docker Desktop, Node 20+, and `make` (`winget install ezwinports.make` on 
 3. `make ingest`: embeds the 581 projects into Pinecone (one-time; safe to re-run).
 4. `make pull-model`: downloads qwen2.5:3b, the model that writes the reports.
 
-On a laptop CPU a report takes several minutes. The UI shows the related projects within a second and the report when it is ready.
+On a laptop CPU a report takes about 4 minutes. The UI shows the related projects within a second and the report when it is ready.
 5. `make fe-install && make fe-dev`, then open http://localhost:3000.
 
 `make test` runs the checks, and `make eval` runs the retrieval evaluation (results in `backend/eval/results.md`).
